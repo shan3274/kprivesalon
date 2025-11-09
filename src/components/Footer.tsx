@@ -1,0 +1,47 @@
+import Link from "next/link";
+import type { QuickLink } from "@/data/home";
+
+type FooterProps = {
+  quickLinks: QuickLink[];
+};
+
+export function Footer({ quickLinks }: FooterProps) {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="border-t border-[#efe3d1] bg-[#fdf7ec] px-6 py-14 sm:px-12 lg:px-24">
+      <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+        <div className="space-y-4 md:max-w-sm">
+          <div className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c19a4a]">K Privé Salon</div>
+          <p className="text-sm text-[#6f655c]">
+            Copyright © {currentYear} K Privé Salon. Curating premium, minimal, and transformative beauty experiences across
+            Mumbai.
+          </p>
+        </div>
+        <div className="grid w-full gap-8 sm:grid-cols-2 md:max-w-2xl">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#b59c7a]">Quick Links</p>
+            <ul className="mt-4 space-y-3 text-sm text-[#5f574f]">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} target="_blank" rel="noreferrer" className="transition hover:text-[#c19a4a]">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#b59c7a]">Hours</p>
+            <ul className="mt-4 space-y-3 text-sm text-[#5f574f]">
+              <li>Gamdevi · 10:00 AM – 09:00 PM</li>
+              <li>Pedder Road · 10:00 AM – 09:00 PM</li>
+              <li>Nepeansea Road · 10:00 AM – 08:30 PM</li>
+              <li>Agripada · 10:00 AM – 09:00 PM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

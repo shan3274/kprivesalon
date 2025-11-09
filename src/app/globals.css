@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f4ed;
+  --surface: #ffffff;
+  --surface-muted: #f2ece3;
+  --ink: #1f1a17;
+  --ink-soft: #5f574f;
+  --accent: #c19a4a;
+  --accent-soft: rgba(193, 154, 74, 0.15);
+  --border: rgba(167, 151, 130, 0.35);
+  --transition-soft: 0.32s cubic-bezier(0.15, 0.85, 0.4, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(at 20% 10%, rgba(193, 154, 74, 0.12), transparent 60%),
+    radial-gradient(at 80% 0%, rgba(255, 255, 255, 0.7), transparent 65%),
+    var(--background);
+  color: var(--ink);
+  font-family: var(--font-sans), "Manrope", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.01em;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@layer base {
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select {
+    transition:
+      color var(--transition-soft),
+      background-color var(--transition-soft),
+      border-color var(--transition-soft),
+      box-shadow var(--transition-soft),
+      transform var(--transition-soft),
+      opacity var(--transition-soft);
+  }
+
+  .card-transition {
+    transition:
+      transform var(--transition-soft),
+      box-shadow var(--transition-soft),
+      border-color var(--transition-soft),
+      background-color var(--transition-soft);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), "Playfair Display", serif;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
