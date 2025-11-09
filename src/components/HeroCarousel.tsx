@@ -56,10 +56,10 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
       : "bg-white/50 hover:bg-white/70";
 
   return (
-    <section id="home" className="-mt-32 px-0 pb-16 sm:-mt-36 lg:-mt-40">
+    <section id="home" className="px-0 pb-0">
       <div className="relative">
         <div
-          className="group relative h-[calc(100vh-120px)] min-h-[640px] w-full overflow-hidden bg-[#fdf7ec]"
+          className="group relative h-screen w-full overflow-hidden bg-[#fdf7ec]"
           role="region"
           aria-roledescription="carousel"
           aria-label="Featured experiences"
@@ -132,10 +132,10 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                 </div>
 
                 <div
-                  className={`relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-center gap-5 px-6 pb-12 sm:px-12 lg:px-24 ${
+                  className={`relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-center gap-5 px-6 sm:px-12 lg:px-24 ${
                     isContent
-                      ? "pt-24 sm:pt-28 lg:pt-32 text-[#1f1a17]"
-                      : "pt-16 sm:pt-20 lg:pt-24 text-white"
+                      ? "text-[#1f1a17]"
+                      : "text-white"
                   }`}
                 >
                   <span className={eyebrowClass}>{slide.eyebrow}</span>

@@ -37,7 +37,7 @@ const conciergePhone =
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-transparent text-[#1f1a17]">
+    <div className="relative overflow-hidden bg-transparent text-[#1f1a17]">
       <div className="pointer-events-none absolute inset-x-0 top-[-18rem] -z-10 h-[28rem] bg-gradient-to-b from-[#fdf7ec] via-[#f7efe1] to-transparent" />
       <div className="pointer-events-none absolute right-[-12%] top-1/4 -z-10 h-72 w-72 rounded-full bg-[#c19a4a]/18 blur-3xl" />
       <div className="pointer-events-none absolute left-[-18%] bottom-[-6rem] -z-10 h-96 w-96 rounded-full bg-[#f5e6cf] blur-3xl" />
@@ -49,9 +49,9 @@ export default function Home() {
         conciergePhone={conciergePhone}
       />
 
-      <main className="pt-32 sm:pt-36 lg:pt-40">
+      <main className="pt-0">
         <HeroCarousel slides={heroSlides} autoplayDelay={HERO_AUTOPLAY_DELAY} />
-  <ReelMarquee reels={reelHighlights} />
+        <ReelMarquee reels={reelHighlights} />
         <AboutSection />
         <ServicesSection services={services} />
         <HighlightsSection highlights={signatureHighlights} />
