@@ -7,20 +7,17 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { BranchesSection } from "@/components/sections/BranchesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { HighlightsSection } from "@/components/sections/HighlightsSection";
+import { ProductListSection } from "@/components/sections/ProductListSection";
 import { OffersSection } from "@/components/sections/OffersSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import {
   HERO_AUTOPLAY_DELAY,
-  branches,
-  contactChannels,
   heroSlides,
   navLinks,
-  quickLinks,
-  services,
-  signatureHighlights,
   reelHighlights,
-  socialLinks,
 } from "@/data/home";
+import { homepageContent } from "@/data/homepageContent";
+import { productShowcase } from "@/data/productsContent";
 
 const bookingTimeSlots = [
   "10:00 AM – 12:00 PM",
@@ -30,10 +27,10 @@ const bookingTimeSlots = [
   "6:00 PM – 8:00 PM",
 ];
 
-const branchLocations = branches.map((branch) => branch.name);
+const branchLocations = homepageContent.branches.map((branch) => branch.name);
 
 const conciergePhone =
-  contactChannels.find((channel) => channel.label === "Concierge")?.value ?? "+91 91361 26644";
+  homepageContent.contactCards.find((channel) => channel.rawTel)?.rawTel ?? "+919136126644";
 
 export default function Home() {
   return (
@@ -51,16 +48,21 @@ export default function Home() {
 
       <main className="pt-0">
         <HeroCarousel slides={heroSlides} autoplayDelay={HERO_AUTOPLAY_DELAY} />
+        <ProductListSection products={productShowcase} />
         <ReelMarquee reels={reelHighlights} />
-        <AboutSection />
-        <ServicesSection services={services} />
-        <HighlightsSection highlights={signatureHighlights} />
-        <OffersSection />
-        <BranchesSection branches={branches} />
-        <ContactSection contactChannels={contactChannels} socialLinks={socialLinks} />
+        <AboutSection about={homepageContent.about} />
+        <ServicesSection services={homepageContent.servicesCarousel} />
+        <HighlightsSection newServices={homepageContent.newServices} />
+        <OffersSection offer={homepageContent.offers} />
+        <BranchesSection branches={homepageContent.branches} />
+        <ContactSection
+          ctas={homepageContent.ctas}
+          contactCards={homepageContent.contactCards}
+          socialLinks={homepageContent.socialLinks}
+        />
       </main>
 
-      <Footer quickLinks={quickLinks} />
+      <Footer quickLinks={homepageContent.quickLinks} openingHours={homepageContent.openingHours} />
     </div>
   );
 }

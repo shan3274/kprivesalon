@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { HomepageAbout } from "@/data/homepageContent";
 
 const statHighlights = [
   { label: "Suites", value: "05 private" },
@@ -7,7 +8,11 @@ const statHighlights = [
   { label: "Legacy", value: "Since 2018" },
 ];
 
-export function AboutSection() {
+type AboutSectionProps = {
+  about: HomepageAbout;
+};
+
+export function AboutSection({ about }: AboutSectionProps) {
   return (
     <section
       id="about"
@@ -15,18 +20,13 @@ export function AboutSection() {
     >
       <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
         <div className="space-y-7 lg:col-span-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">About K Privé</p>
-          <h2 className="font-display text-4xl leading-tight text-[#1f1a17] sm:text-5xl">
-            Couture-level care, discreet suites, and concierge artistry at every appointment.
-          </h2>
-          <p className="text-base leading-7 text-[#5f574f]">
-            We curate immersive rituals that balance science with sensorial luxury. From bridal ateliers to scalp and skin
-            labs, each destination is orchestrated to feel intimate, calm, and deeply personal.
-          </p>
-          <p className="text-base leading-7 text-[#6f655c]">
-            Dedicated specialists tailor every journey—from couture colour design to rejuvenating facials—using globally
-            acclaimed formulations and bespoke techniques honed in South Mumbai’s most discerning circles.
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">{about.eyebrow}</p>
+          <h2 className="font-display text-4xl leading-tight text-[#1f1a17] sm:text-5xl">{about.heading}</h2>
+          {about.copy.map((paragraph, index) => (
+            <p key={`${index}-${paragraph.slice(0, 12)}`} className="text-base leading-7 text-[#5f574f]">
+              {paragraph}
+            </p>
+          ))}
           <div className="mt-8 grid max-w-md grid-cols-3 gap-4">
             {statHighlights.map((item) => (
               <div
@@ -39,7 +39,7 @@ export function AboutSection() {
             ))}
           </div>
           <Link
-            href="https://kprivesalon.com/about-us-2/"
+            href={about.learnMoreUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center justify-center rounded-full border border-[#c19a4a]/30 bg-white px-6 py-3 text-sm font-medium text-[#c19a4a] transition hover:border-[#c19a4a] hover:bg-[#f7e8cf]"
@@ -53,8 +53,8 @@ export function AboutSection() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:col-span-3 shadow-[0_18px_40px_rgba(31,26,23,0.16)]">
               <video
                 className="h-full w-full object-cover"
-                src="https://www.pexels.com/download/video/3997030/"
-                poster="https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1"
+                src={about.video.src}
+                poster={about.video.overlay}
                 muted
                 loop
                 playsInline
@@ -70,8 +70,8 @@ export function AboutSection() {
             <div className="flex flex-col gap-6 sm:col-span-3">
               <div className="relative aspect-[3/2] overflow-hidden rounded-2xl shadow-[0_14px_34px_rgba(31,26,23,0.16)]">
                 <Image
-                  src="https://images.pexels.com/photos/3993293/pexels-photo-3993293.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1"
-                  alt="Salon lounge with curated retail bar"
+                  src={about.video.overlay}
+                  alt="Salon lounge"
                   fill
                   className="object-cover"
                   sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"

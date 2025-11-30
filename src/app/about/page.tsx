@@ -4,302 +4,336 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { BranchesSection } from "@/components/sections/BranchesSection";
-import { OffersSection } from "@/components/sections/OffersSection";
-import { ServicesSection } from "@/components/sections/ServicesSection";
-import { branches, navLinks, quickLinks, services } from "@/data/home";
+import { branches, navLinks, quickLinks } from "@/data/home";
+import aboutData from "../../../data/about.json";
 
 export const metadata: Metadata = {
-  title: "About K Privé Salon | Couture Beauty, Bridal & Skin Experts",
-  description:
-    "Discover the story behind K Privé Salon—Mumbai's couture beauty collective crafting bespoke hair, skin, and bridal rituals since 2018.",
-  alternates: {
-    canonical: "/about",
-  },
+  title: aboutData.meta.title,
+  description: aboutData.meta.description,
+  alternates: { canonical: "/about" },
   openGraph: {
-    title: "About K Privé Salon | Couture Beauty, Bridal & Skin Experts",
-    description:
-      "Explore the heritage, artistry, and concierge rituals that define K Privé Salon's luxury beauty destinations across Mumbai.",
+    title: aboutData.meta.title,
+    description: aboutData.meta.description,
     url: "https://kprivesalon.com/about",
   },
 };
 
-const atelierPillars = [
+const whyChooseUs = [
   {
-    title: "Couture Craft",
-    description:
-      "Global colourists, skincare specialists, and nail artists design rituals that are as technical as they are sensorial.",
+    icon: "✨",
+    title: "Expert Stylists",
+    description: "Decade of experience in hair, skin & bridal artistry",
   },
   {
-    title: "Concierge Rituals",
-    description:
-      "Each appointment is orchestrated by our concierge team—from private suite readiness to post-care follow-ups.",
+    icon: "🏆",
+    title: "Premium Products",
+    description: "Only the finest international brands for lasting results",
   },
   {
-    title: "Collective Heritage",
-    description:
-      "Founded in 2018, K Privé Salon now spans six Mumbai destinations, each celebrating slow luxury and discreet care.",
-  },
-];
-
-const leadershipSpotlights = [
-  {
-    name: "Kajal Pujara",
-    role: "Founder & Creative Director",
-    description:
-      "Leads our couture hair and bridal collectives, curating immersive transformations with a signature editorial finish.",
-    media: {
-      type: "image" as const,
-      src: "https://images.pexels.com/photos/331989/pexels-photo-331989.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    },
+    icon: "💎",
+    title: "Luxury Experience",
+    description: "Relaxing ambiance designed for your comfort",
   },
   {
-    name: "Concierge Ensemble",
-    role: "Guest Experience Command",
-    description:
-      "From first call to final detail, our concierge navigates schedules, travel support, and multi-day celebrations.",
-    media: {
-      type: "video" as const,
-      src: "https://www.pexels.com/download/video/3997800/",
-      poster: "https://images.pexels.com/photos/3993115/pexels-photo-3993115.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1",
-    },
+    icon: "🎯",
+    title: "Personalized Care",
+    description: "Tailored treatments matching your unique style",
   },
   {
-    name: "Clinical Allies",
-    role: "Skin & PMU Specialists",
-    description:
-      "Medical-grade partners blend scientific protocols with indulgent lounges to deliver luminous, lasting results.",
-    media: {
-      type: "image" as const,
-      src: "https://images.pexels.com/photos/2799605/pexels-photo-2799605.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1",
-    },
-  },
-];
-
-const milestoneMoments = [
-  {
-    year: "2018",
-    headline: "First atelier opens in Gamdevi",
-    description: "Private suites and couture colour lab introduce South Mumbai to the Privé experience.",
+    icon: "⏰",
+    title: "Flexible Timing",
+    description: "Open 7 days a week for your convenience",
   },
   {
-    year: "2019",
-    headline: "Bridal command launches",
-    description: "Destination-ready artistry and on-location glam squads expand our ceremonial reach.",
+    icon: "🌟",
+    title: "5 Locations",
+    description: "Premium salons across South Mumbai",
   },
-  {
-    year: "2021",
-    headline: "Glow Lab & PMU studios debut",
-    description: "Clinical-grade skincare meets sensorial wellness with dermal partners and PMU specialists.",
-  },
-  {
-    year: "2024",
-    headline: "Sixth destination unveiled",
-    description: "Our collective now spans six Mumbai salons, each tailored to distinct neighbourhood lifestyles.",
-  },
-];
-
-const heritageStats = [
-  { label: "Luxury Salons", value: "6 Destinations" },
-  { label: "Artistry Team", value: "38 Specialists" },
-  { label: "Established", value: "Since 2018" },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-transparent text-[#1f1a17]">
-      <div className="pointer-events-none absolute inset-x-0 top-[-18rem] -z-10 h-[28rem] bg-gradient-to-b from-[#fdf7ec] via-[#f7efe1] to-transparent" />
-      <div className="pointer-events-none absolute right-[-12%] top-1/4 -z-10 h-72 w-72 rounded-full bg-[#c19a4a]/18 blur-3xl" />
-      <div className="pointer-events-none absolute left-[-18%] bottom-[-6rem] -z-10 h-96 w-96 rounded-full bg-[#f5e6cf] blur-3xl" />
-
+    <div className="relative min-h-screen bg-[#faf8f5] text-[#1f1a17]">
       <Header navLinks={navLinks} />
 
-      <main className="pt-32 sm:pt-36 lg:pt-40">
-        <section className="px-6 pb-24 sm:px-12 lg:px-24">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr,0.9fr] lg:items-start">
-            <div className="space-y-7 lg:pr-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">Our Story</p>
-              <h1 className="font-display text-4xl leading-tight text-[#1f1a17] sm:text-5xl lg:text-6xl">
-                The couture beauty collective redefining luxury rituals in Mumbai.
-              </h1>
-              <p className="text-base leading-7 text-[#5f574f]">
-                K Privé Salon choreographs immersive experiences where artistry and hospitality move in synchrony. Private
-                suites, destination bridal ateliers, and glow labs blend editorial technique with restorative calm.
-              </p>
-              <p className="text-base leading-7 text-[#6f655c]">
-                Our global specialists and concierge team tailor every detail—from colour contouring and clinical skincare to
-                aftercare gifting—so each visit feels like a signature celebration.
-              </p>
-              <div className="mt-10 grid gap-4 sm:grid-cols-3">
-                {heritageStats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-3xl border border-[#f1e4cf] bg-[#fdf8ef] p-5 text-center shadow-[0_16px_38px_rgba(31,26,23,0.1)]"
-                  >
-                    <p className="text-xs uppercase tracking-[0.28em] text-[#b59c7a]">{stat.label}</p>
-                    <p className="mt-2 text-sm font-semibold text-[#1f1a17]">{stat.value}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/book-a-visit"
-                  className="inline-flex items-center justify-center rounded-full border border-[#c19a4a]/40 bg-[#c19a4a] px-6 py-2.5 text-sm font-semibold text-white transition hover:border-[#c19a4a] hover:bg-[#d7b56a]"
-                >
-                  Book A Visit
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center rounded-full border border-[#e6dccb] px-6 py-2.5 text-sm font-semibold text-[#5f574f] transition hover:border-[#c19a4a] hover:text-[#c19a4a]"
-                >
-                  Connect With Concierge
-                </Link>
-              </div>
+      <main>
+        {/* Hero Section - Full Width */}
+        <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-32">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#fdf7ec] via-[#f7efe1] to-[#faf8f5]" />
+          <div className="absolute right-0 top-1/4 h-96 w-96 rounded-full bg-[#c19a4a]/10 blur-3xl" />
+          <div className="absolute left-0 bottom-0 h-72 w-72 rounded-full bg-[#f5e6cf]/50 blur-3xl" />
+          
+          <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
+            <p className="inline-block rounded-full bg-[#c19a4a]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">
+              Welcome to K Privé
+            </p>
+            <h1 className="mt-6 font-display text-4xl leading-tight text-[#1f1a17] sm:text-5xl lg:text-6xl">
+              Beauty Services Crafted<br />For Lasting Impact
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#5f574f]">
+              From expert hair styling to radiant skin treatments, we deliver end-to-end beauty solutions 
+              that merge artistry, care, and elevated aesthetics.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href="/book-a-visit"
+                className="inline-flex items-center gap-2 rounded-full bg-[#c19a4a] px-8 py-3 text-sm font-semibold text-white transition hover:bg-[#d7b56a]"
+              >
+                Book Your Visit
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-[#e6dccb] px-8 py-3 text-sm font-semibold text-[#5f574f] transition hover:border-[#c19a4a] hover:text-[#c19a4a]"
+              >
+                View Services
+              </Link>
             </div>
+          </div>
+        </section>
 
-            <div className="relative flex flex-col gap-6 lg:pl-8">
-              <div className="relative overflow-hidden rounded-[36px] shadow-[0_32px_86px_rgba(31,26,23,0.16)] ring-1 ring-[#f3e2c8]/70">
-                <video
-                  className="h-full w-full object-cover"
-                  src="https://www.pexels.com/download/video/3997198/"
-                  poster="https://images.pexels.com/photos/973403/pexels-photo-973403.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1"
-                  muted
-                  loop
-                  playsInline
-                  autoPlay
-                  preload="metadata"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/45 to-black/75" />
-                <div className="absolute bottom-7 left-7 right-7 text-white">
-                  <p className="text-xs uppercase tracking-[0.28em] text-white/70">Inside Privé</p>
-                  <p className="mt-2 text-lg leading-snug">
-                    Couture finishing rooms host bridal artistry, scalp-to-skin rituals, and cinematic reveal moments.
-                  </p>
+        {/* Director Section - Side by Side */}
+        <section className="py-20 px-6 sm:px-12 lg:px-24">
+          <div className="mx-auto max-w-6xl">
+            <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+              {/* Image */}
+              <div className="relative">
+                <div className="absolute -left-4 -top-4 h-full w-full rounded-3xl bg-[#c19a4a]/10" />
+                <div className="relative overflow-hidden rounded-3xl shadow-2xl">
+                  <Image
+                    src={aboutData.director.image}
+                    alt={aboutData.director.name}
+                    width={500}
+                    height={600}
+                    className="h-auto w-full object-cover"
+                    priority
+                  />
+                </div>
+                <div className="absolute -bottom-6 -right-6 rounded-2xl bg-white p-4 shadow-xl">
+                  <p className="text-3xl font-bold text-[#c19a4a]">10+</p>
+                  <p className="text-xs text-[#5f574f]">Years Experience</p>
                 </div>
               </div>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] shadow-[0_22px_60px_rgba(31,26,23,0.14)] ring-1 ring-[#f3e2c8]/70">
-                  <Image
-                    src="https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1"
-                    alt="Signature glow facial ritual"
-                    fill
-                    className="object-cover"
-                    sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-br from-black/35 via-black/15 to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 text-white">
-                    <p className="text-xs uppercase tracking-[0.28em] text-white/70">Glow Lab</p>
-                    <p className="mt-2 text-sm leading-6">Clinical facials layered with sensorial wellness therapies.</p>
-                  </div>
-                </div>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] shadow-[0_22px_60px_rgba(31,26,23,0.14)] ring-1 ring-[#f3e2c8]/70">
-                  <Image
-                    src="https://images.pexels.com/photos/3993308/pexels-photo-3993308.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1"
-                    alt="Bridal artistry session"
-                    fill
-                    className="object-cover"
-                    sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-br from-black/35 via-black/15 to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 text-white">
-                    <p className="text-xs uppercase tracking-[0.28em] text-white/70">Bridal Atelier</p>
-                    <p className="mt-2 text-sm leading-6">Dedicated suites and teams for multi-day celebrations.</p>
-                  </div>
+              
+              {/* Content */}
+              <div className="space-y-6">
+                <p className="inline-block rounded-full bg-[#c19a4a]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#c19a4a]">
+                  Meet Our Director
+                </p>
+                <h2 className="font-display text-3xl text-[#1f1a17] sm:text-4xl">
+                  {aboutData.director.name}
+                </h2>
+                <p className="text-sm font-medium uppercase tracking-wider text-[#c19a4a]">
+                  {aboutData.director.role}
+                </p>
+                <p className="text-base leading-7 text-[#5f574f]">
+                  {aboutData.director.description}
+                </p>
+                <div className="flex gap-4 pt-4">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#c19a4a] transition hover:text-[#d7b56a]"
+                  >
+                    Get in Touch
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="px-6 pb-24 sm:px-12 lg:px-24">
-          <div className="mx-auto max-w-6xl space-y-12 sm:space-y-16">
-            <div className="grid gap-8 lg:grid-cols-[0.85fr,1.15fr] lg:items-center">
-              <div className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">Atelier Pillars</p>
-                <h2 className="font-display text-3xl text-[#1f1a17] sm:text-4xl">
-                  Three guiding principles shape every Privé journey.
+        {/* About Salon - Full Width Card */}
+        <section className="py-20 px-6 sm:px-12 lg:px-24 bg-white">
+          <div className="mx-auto max-w-6xl">
+            <div className="grid gap-12 lg:grid-cols-[1fr,1.5fr] lg:items-center">
+              <div>
+                <p className="inline-block rounded-full bg-[#c19a4a]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#c19a4a]">
+                  About Us
+                </p>
+                <h2 className="mt-4 font-display text-3xl text-[#1f1a17] sm:text-4xl">
+                  {aboutData.about.title}
                 </h2>
-                <p className="text-sm leading-6 text-[#6f655c]">
-                  Each touchpoint is intentional—from curated lighting and aroma therapy to the artistry that unfolds inside our
-                  glow labs, nail couture bars, and bridal ateliers.
+              </div>
+              <div className="space-y-4">
+                <p className="text-base leading-7 text-[#5f574f]">
+                  {aboutData.about.description}
+                </p>
+                <p className="text-base leading-7 text-[#6f655c]">
+                  {aboutData.about.location}
                 </p>
               </div>
-              <div className="grid gap-5 md:grid-cols-3">
-                {atelierPillars.map((pillar) => (
-                  <div
-                    key={pillar.title}
-                    className="rounded-3xl border border-[#f1e4cf] bg-[#fdf8ef] p-6 shadow-[0_18px_44px_rgba(31,26,23,0.1)]"
-                  >
-                    <h3 className="text-lg font-semibold text-[#1f1a17]">{pillar.title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-[#5f574f]">{pillar.description}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Why Choose Us - Grid */}
+        <section className="py-20 px-6 sm:px-12 lg:px-24">
+          <div className="mx-auto max-w-6xl">
+            <div className="text-center">
+              <p className="inline-block rounded-full bg-[#c19a4a]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#c19a4a]">
+                Why Clients Choose Us
+              </p>
+              <h2 className="mt-4 font-display text-3xl text-[#1f1a17] sm:text-4xl">
+                Elevated Beauty Paired With Care
+              </h2>
+            </div>
+            
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {whyChooseUs.map((item) => (
+                <div
+                  key={item.title}
+                  className="group rounded-2xl border border-[#f1e4cf] bg-white p-6 transition hover:border-[#c19a4a]/30 hover:shadow-lg"
+                >
+                  <span className="text-3xl">{item.icon}</span>
+                  <h3 className="mt-4 text-lg font-semibold text-[#1f1a17]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#5f574f]">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Journey Timeline - Horizontal */}
+        <section className="py-20 px-6 sm:px-12 lg:px-24 bg-white">
+          <div className="mx-auto max-w-6xl">
+            <div className="text-center">
+              <p className="inline-block rounded-full bg-[#c19a4a]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#c19a4a]">
+                Our Journey
+              </p>
+              <h2 className="mt-4 font-display text-3xl text-[#1f1a17] sm:text-4xl">
+                Salon Journey Timeline
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-base text-[#5f574f]">
+                From our first salon in 2018 to 5 premium locations across Mumbai
+              </p>
+            </div>
+            
+            <div className="mt-12 relative">
+              {/* Timeline Line */}
+              <div className="absolute left-0 right-0 top-1/2 hidden h-0.5 -translate-y-1/2 bg-gradient-to-r from-[#c19a4a]/20 via-[#c19a4a] to-[#c19a4a]/20 lg:block" />
+              
+              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+                {aboutData.timeline.map((item, index) => (
+                  <div key={item.location} className="relative text-center">
+                    {/* Dot */}
+                    <div className="relative z-10 mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#c19a4a] bg-white text-xl shadow-lg">
+                      {item.icon}
+                    </div>
+                    <div className="rounded-xl border border-[#f1e4cf] bg-[#fdf8ef] p-4">
+                      <p className="text-xs font-semibold text-[#c19a4a]">{item.date}</p>
+                      <h3 className="mt-1 font-semibold text-[#1f1a17]">{item.location}</h3>
+                      <p className="mt-1 text-xs text-[#5f574f]">Branch #{index + 1}</p>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
-
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {leadershipSpotlights.map((spotlight) => (
-                <div
-                  key={spotlight.name}
-                  className="group overflow-hidden rounded-3xl border border-[#f1e4cf] bg-white/80 shadow-[0_18px_52px_rgba(31,26,23,0.1)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(31,26,23,0.14)]"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    {spotlight.media.type === "image" ? (
-                      <Image
-                        src={spotlight.media.src}
-                        alt={spotlight.name}
-                        fill
-                        className="object-cover transition duration-500 group-hover:scale-105"
-                        sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
-                      />
-                    ) : (
-                      <video
-                        className="h-full w-full object-cover"
-                        src={spotlight.media.src}
-                        poster={spotlight.media.poster}
-                        muted
-                        loop
-                        playsInline
-                        autoPlay
-                        preload="metadata"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 to-black/50" />
-                  </div>
-                  <div className="space-y-3 p-6">
-                    <p className="text-xs uppercase tracking-[0.3em] text-[#c19a4a]">{spotlight.role}</p>
-                    <h3 className="text-lg font-semibold text-[#1f1a17]">{spotlight.name}</h3>
-                    <p className="text-sm leading-6 text-[#5f574f]">{spotlight.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
-        <section className="px-6 pb-24 sm:px-12 lg:px-24">
+        {/* Opening Hours & Contact - Side by Side */}
+        <section className="py-20 px-6 sm:px-12 lg:px-24">
           <div className="mx-auto max-w-6xl">
-            <h2 className="font-display text-3xl text-[#1f1a17] sm:text-4xl">Milestones of the Privé Collective</h2>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-[#6f655c]">
-              A timeline of how we expanded from a single couture salon into a multi-destination beauty collective celebrated
-              across South Mumbai.
-            </p>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {milestoneMoments.map((milestone) => (
-                <div
-                  key={milestone.year}
-                  className="rounded-3xl border border-[#f1e4cf] bg-[#fdf8ef] p-6 shadow-[0_16px_36px_rgba(31,26,23,0.09)]"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#c19a4a]">{milestone.year}</p>
-                  <h3 className="mt-3 text-lg font-semibold text-[#1f1a17]">{milestone.headline}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#5f574f]">{milestone.description}</p>
+            <div className="grid gap-8 lg:grid-cols-2">
+              {/* Opening Hours */}
+              <div className="rounded-3xl bg-[#1f1a17] p-8 text-white">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c19a4a]">Visit Us</p>
+                <h3 className="mt-2 text-2xl font-semibold">Opening Hours</h3>
+                <div className="mt-6 space-y-3">
+                  {aboutData.openingHours.map((item) => (
+                    <div key={item.branch} className="flex items-center justify-between border-b border-white/10 pb-3">
+                      <span className="text-sm text-white/80">{item.branch}</span>
+                      <span className="text-sm font-medium text-[#c19a4a]">{item.hours}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+
+              {/* Contact */}
+              <div className="space-y-6">
+                <div className="rounded-3xl border border-[#f1e4cf] bg-white p-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c19a4a]">Call Us</p>
+                  <div className="mt-4 space-y-3">
+                    {aboutData.contact.phones.slice(0, 3).map((phone) => (
+                      <div key={phone.branch} className="flex items-center justify-between">
+                        <span className="text-sm text-[#5f574f]">{phone.branch}</span>
+                        <a href={`tel:${phone.tel}`} className="text-sm font-semibold text-[#c19a4a] hover:underline">
+                          {phone.number}
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <a
+                    href={`mailto:${aboutData.contact.email}`}
+                    className="flex items-center gap-3 rounded-2xl border border-[#f1e4cf] bg-white p-4 transition hover:border-[#c19a4a]"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c19a4a]/10">
+                      <svg className="h-5 w-5 text-[#c19a4a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-xs text-[#5f574f]">Email</p>
+                      <p className="text-sm font-medium text-[#1f1a17]">Write to us</p>
+                    </div>
+                  </a>
+                  <a
+                    href={aboutData.contact.social.instagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3 rounded-2xl border border-[#f1e4cf] bg-white p-4 transition hover:border-[#c19a4a]"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c19a4a]/10">
+                      <svg className="h-5 w-5 text-[#c19a4a]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-xs text-[#5f574f]">Instagram</p>
+                      <p className="text-sm font-medium text-[#1f1a17]">Follow us</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <ServicesSection services={services} />
-        <OffersSection />
+        {/* CTA Section */}
+        <section className="py-20 px-6 sm:px-12 lg:px-24 bg-gradient-to-br from-[#1f1a17] to-[#3d342d]">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="font-display text-3xl text-white sm:text-4xl">
+              Ready to Elevate Your Look?
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base text-white/70">
+              Book your appointment today and experience the K Privé difference. 
+              Our expert team is ready to transform your vision into reality.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href="/book-a-visit"
+                className="inline-flex items-center gap-2 rounded-full bg-[#c19a4a] px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-[#d7b56a]"
+              >
+                Book Appointment
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-white/30 px-8 py-3.5 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
+              >
+                Contact Us
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <BranchesSection branches={branches} />
       </main>
 

@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "title": "About Us | K Privé Salon",
+    "description": "Discover the story behind K Privé Salon—Mumbai's premium beauty salon crafting bespoke hair, skin, and bridal rituals since 2018."
+  },
+  "director": {
+    "name": "Khushboo",
+    "role": "Salon Director",
+    "image": "https://kprivesalon.com/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-01-at-13.39.09_692ce0c4.jpg",
+    "description": "Meet Khushboo, the visionary Salon Director of KPRIVE. For over a decade, Khushboo has been passionately working as Salon Director at KPRIVE Saloon and has an acutely detailed perspective with a passion for always being at the forefront of all the latest trends for all her clients. She tailors each approach to understand each person's unique style, designing bespoke beauty solutions from timeless elegance to bold transformations."
+  },
+  "about": {
+    "title": "About Kprive Salon",
+    "description": "Kprive Salon is a professional beauty salon, We provide our clients with the latest beauty treatments and services to keep them looking their best. Team of highly skilled professionals of Kprive Salon is passionate about providing the best possible service to our clients. We are committed to delivering the very best service to all of our clients and believe that everyone deserves to feel beautiful. We are proud of the quality of service that we provide and look forward to welcoming you to the Kprive Salon.",
+    "location": "Kprive Salon the premium salon is based in the Up Market Location of Mumbai it is located at Nepeansea Road, We provide a wide range of beauty and wellness treatments for our clients. Kprive Salon's services include Hair Coloring, Hair Styling, Facial Treatments, Nail Services and much more."
+  },
+  "timeline": [
+    {
+      "date": "21st April 2018",
+      "location": "Gamdevi",
+      "icon": "📍"
+    },
+    {
+      "date": "25th November 2020",
+      "location": "Pedder Road",
+      "icon": "📍"
+    },
+    {
+      "date": "21st December 2021",
+      "location": "PDP Garden",
+      "icon": "📍"
+    },
+    {
+      "date": "15th October 2022",
+      "location": "Petit Hall",
+      "icon": "📍"
+    },
+    {
+      "date": "19th June 2025",
+      "location": "Agripada",
+      "icon": "📍"
+    }
+  ],
+  "openingHours": [
+    { "branch": "Gamdevi", "hours": "10:00 AM – 09:00 PM" },
+    { "branch": "Pedder Road", "hours": "10:00 AM – 09:00 PM" },
+    { "branch": "Nepeansea Road – PDP", "hours": "10:00 AM – 08:30 PM" },
+    { "branch": "Nepeansea Road – Petit Hall", "hours": "10:00 AM – 08:30 PM" },
+    { "branch": "Agripada, Mumbai Central", "hours": "10:00 AM – 09:00 PM" }
+  ],
+  "contact": {
+    "email": "kprive.mumbai@gmail.com",
+    "phones": [
+      { "branch": "Gamdevi Shop", "number": "91361 26644", "tel": "+919136126644" },
+      { "branch": "Pedder Road", "number": "95240 88088", "tel": "+919524088088" },
+      { "branch": "Nepeansea Road (PDP)", "number": "77000 05662", "tel": "+917700005662" },
+      { "branch": "Nepeansea Road (Petit Hall)", "number": "90900 30358", "tel": "+919090030358" },
+      { "branch": "Agripada", "number": "70303 01064", "tel": "+917030301064" }
+    ],
+    "social": {
+      "instagram": "https://www.instagram.com/kprivesalon/",
+      "facebook": "https://www.facebook.com/kprivesalongamdevi/"
+    }
+  },
+  "quickLinks": [
+    { "label": "Home", "href": "/" },
+    { "label": "About Us", "href": "/about" },
+    { "label": "Services", "href": "/services" },
+    { "label": "Offers", "href": "/offers" },
+    { "label": "Gallery", "href": "/gallery" },
+    { "label": "Rate Card", "href": "/rate-card" },
+    { "label": "Our Branches", "href": "/our-branches" },
+    { "label": "Blog", "href": "/blog" },
+    { "label": "Contact Us", "href": "/contact" }
+  ]
+}

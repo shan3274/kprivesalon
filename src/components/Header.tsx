@@ -14,9 +14,22 @@ export function Header({ navLinks }: HeaderProps) {
   const isHome = pathname === "/";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  // Close menu when route changes
   useEffect(() => {
     setIsMenuOpen(false);
   }, [pathname]);
+
+  // Prevent body scroll when menu is open
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
 
   const resolveHref = (item: NavLink) => {
     if (item.external) {
@@ -48,10 +61,10 @@ export function Header({ navLinks }: HeaderProps) {
       <div className="mx-auto w-full max-w-7xl px-6 pt-8 pb-4 sm:px-10 sm:pt-10 lg:px-24">
         <div className="flex items-center justify-between rounded-full border border-[#e6dccb] bg-white/80 px-6 py-4 shadow-[0_18px_40px_rgba(31,26,23,0.08)] backdrop-blur">
           <div className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c19a4a] cursor-pointer" onClick={()=>route.push("/")}>K Privé Salon</div>
-          <nav className="hidden items-center gap-8 text-sm md:flex">
+          <nav className="hidden items-center gap-5 text-xs md:flex">
             {navLinks.map((item) => {
               const href = resolveHref(item);
-              const className = "transition-colors text-[#5f574f] hover:text-[#c19a4a]";
+              const className = "relative transition-all duration-300 text-[#5f574f] hover:text-[#c19a4a] after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-0 after:bg-[#c19a4a] after:transition-all after:duration-300 hover:after:w-full";
               return item.external ? (
                 <Link key={item.label} href={href} target="_blank" rel="noreferrer" className={className}>
                   {item.label}

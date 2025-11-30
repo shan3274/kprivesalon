@@ -1,0 +1,232 @@
+{
+  "site": {
+    "name": "K Prive Salon",
+    "url": "https://kprivesalon.com/",
+    "retrievedAt": "2025-11-30",
+    "sourceFile": "homepage.html"
+  },
+  "heroCarousel": [
+    {
+      "title": "NEW OFFER",
+      "image": "https://kprivesalon.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-04-at-19.58.36_d8647400.jpg",
+      "ctaUrl": "https://kprivesalon.com/"
+    },
+    {
+      "title": "product mix package",
+      "image": "https://kprivesalon.com/wp-content/uploads/2025/09/product-mix-package.png",
+      "ctaUrl": "https://kprivesalon.com/"
+    },
+    {
+      "title": "gst free package",
+      "image": "https://kprivesalon.com/wp-content/uploads/2025/09/gst-free-package.png",
+      "ctaUrl": "https://kprivesalon.com/"
+    }
+  ],
+  "ctas": [
+    {
+      "title": "Book your Salon Appointment",
+      "description": "Pamper yourself with expert salon services, from luxurious hair treatments to rejuvenating skincare.",
+      "buttonText": "Book Now",
+      "buttonUrl": "https://kprivesalon.com/contact-us/"
+    },
+    {
+      "title": "Consult Our Experts",
+      "description": "Receive personalized beauty advice from our experts in hair care, skincare, and styling.",
+      "buttonText": "Book Now",
+      "buttonUrl": "https://kprivesalon.com/contact-us/"
+    }
+  ],
+  "about": {
+    "eyebrow": "About Us",
+    "heading": "Luxury Salon Treatments Backed by Years of Trusted Service",
+    "copy": [
+      "Founded in 2018, K Prive Salon is a global icon in the world of luxury salons, premium haircare, and professional beauty services. With a prestigious presence in over 6 high-end salons, we deliver world-class salon experiences with unmatched sophistication. As the top luxury salon in South Bombay, our expert stylists and beauty professionals create red carpet-ready looks that define elegance and style.",
+      "K Prive Salon is celebrated for its trendsetting innovations in haircare and beauty. Our signature techniques have set new industry standards—frequently imitated, but never equaled. From advanced hair treatments to personalized skincare, we offer a holistic beauty journey designed to enhance both confidence and well-being.",
+      "We specialize in bridal makeovers, global hair coloring, keratin smoothing, nail art, and more, combining art with science to achieve flawless results."
+    ],
+    "video": {
+      "src": "https://kprivesalon.com/wp-content/uploads/2025/05/Untitled-design-5.mp4",
+      "overlay": "https://kprivesalon.com/wp-content/uploads/2025/05/WhatsApp-Image-2025-04-16-at-1.38.48-PM-scaled.jpeg"
+    },
+    "learnMoreUrl": "https://kprivesalon.com/contact-us/"
+  },
+  "newServices": {
+    "heading": "Newly Launch Services!!",
+    "highlight": "Microblading & Lip Blushing",
+    "assets": {
+      "video": "https://kprivesalon.com/wp-content/uploads/2024/10/Kprive-PMU.mp4",
+      "images": [
+        "https://kprivesalon.com/wp-content/uploads/2024/10/9635.png",
+        "https://kprivesalon.com/wp-content/uploads/2024/10/967.png"
+      ]
+    }
+  },
+  "servicesCarousel": [
+    {
+      "title": "Haircut",
+      "image": "https://kprivesalon.com/wp-content/uploads/2025/05/hair-cut.png",
+      "link": "https://kprivesalon.com/hair-care/"
+    },
+    {
+      "title": "Nail Care",
+      "image": "https://kprivesalon.com/wp-content/uploads/2025/05/nail-art.png",
+      "link": "https://kprivesalon.com/nail-art-south-bomaby/"
+    },
+    {
+      "title": "Skin Care",
+      "image": "https://kprivesalon.com/wp-content/uploads/2025/05/skin-care.png",
+      "link": "https://kprivesalon.com/skin-care-services/"
+    },
+    {
+      "title": "Bridal makeup",
+      "image": "https://kprivesalon.com/wp-content/uploads/2025/05/bridal-makeup.png",
+      "link": "https://kprivesalon.com/bridal-services/"
+    },
+    {
+      "title": "Manicure & Pedicure",
+      "image": "https://kprivesalon.com/wp-content/uploads/2025/05/manicure-pedicure.png",
+      "link": "https://kprivesalon.com/skin-care-services/"
+    },
+    {
+      "title": "Eyebrow Microbalding",
+      "image": "https://kprivesalon.com/wp-content/uploads/2025/05/eyebrow-microbalding-.png",
+      "link": "https://kprivesalon.com/permanent-makeup-service-pmu/"
+    },
+    {
+      "title": "Lip Blush",
+      "image": "https://kprivesalon.com/wp-content/uploads/2025/05/lip-blush-.png",
+      "link": "https://kprivesalon.com/permanent-makeup-service-pmu/"
+    }
+  ],
+  "instagramFeed": [
+    {
+      "id": "sbi_17964005684793390",
+      "type": "reel",
+      "url": "https://www.instagram.com/reel/DMP7fv2ijby/",
+      "caption": "Step into elegance ✨ from premium products to the perfect ambiance – K Prive Salon is beauty, redefined."
+    },
+    {
+      "id": "sbi_18051697115432141",
+      "type": "reel",
+      "url": "https://www.instagram.com/reel/DMMxK31sxHV/",
+      "caption": "Butter Up your Hair – revive dry, damaged hair with the deep conditioning power of shea butter."
+    },
+    {
+      "id": "sbi_18063846950229906",
+      "type": "reel",
+      "url": "https://www.instagram.com/reel/DMIXxu1PMCQ/",
+      "caption": "Indulge in a moment of pure luxury. You deserve the K Prive salon experience."
+    },
+    {
+      "id": "sbi_18046227413256524",
+      "type": "reel",
+      "url": "https://www.instagram.com/reel/DMICgwkMQu5/",
+      "caption": "Transform your look with perfectly placed highlights – only at K Prive Salon."
+    },
+    {
+      "id": "sbi_17910502875172139",
+      "type": "reel",
+      "url": "https://www.instagram.com/reel/DL1unzVNhhy/",
+      "caption": "Botaniq Treatment for your hair — smoother, shinier, stronger."
+    }
+  ],
+  "offers": {
+    "heading": "Our Offers",
+    "image": "https://kprivesalon.com/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-29-at-7.03.10-PM.jpeg"
+  },
+  "bookingForm": {
+    "title": "Effortlessly Book Your Salon Appointment",
+    "submitUrl": "https://kprivesalon.com/wp-admin/admin-ajax.php",
+    "fields": [
+      {
+        "label": "Phone",
+        "type": "tel",
+        "required": true
+      },
+      {
+        "label": "Locations",
+        "type": "select",
+        "options": [
+          "Gamdevi",
+          "Pedder Road",
+          "PDP Garden",
+          "Petit Hall",
+          "Agripada"
+        ]
+      }
+    ]
+  },
+  "map": {
+    "title": "K Prive Salon, Mumbai",
+    "embedUrl": "https://maps.google.com/maps?q=K%20Prive%20Salon%2C%20Mumbai&t=m&z=12&output=embed&iwloc=near"
+  },
+  "branches": [
+    {
+      "name": "Gamdevi",
+      "detailPage": "https://kprivesalon.com/best-nail-art-at-gamdevi/",
+      "address": "Shop No. 4A/4B, Geeta Smriti Building, Pandita Ramabai Marg, next to Bank Of Baroda, off N S Patkar Marg, Gamdevi, Mumbai, Maharashtra 400007.",
+      "reviewUrl": "https://g.page/r/CY8J5rBoGe4OEAE/review",
+      "visitUrl": "https://g.co/kgs/VL8JbD6"
+    },
+    {
+      "name": "Peddar Road",
+      "detailPage": "https://kprivesalon.com/best-hair-salon-at-peddar-road/",
+      "address": "Ground Floor, Mitra Kunj, Shop No.1, 16, Pedder Rd, opposite Jaslok Hospital, Mumbai, Maharashtra 400026.",
+      "reviewUrl": "https://g.page/r/CWPWV1q3gSJbEAE/review",
+      "visitUrl": "https://g.co/kgs/WT9N9ho"
+    },
+    {
+      "name": "PDP Garden",
+      "detailPage": "https://kprivesalon.com/best-beauty-salon-at-pdp-garden/",
+      "address": "Ground Floor, Burhani Mahal, Nepean Sea Rd, opposite Priyadarshini Park, near Hyderabad Estate, Simla Nagar, Malabar Hill, Mumbai, Maharashtra 400006.",
+      "reviewUrl": "https://g.page/r/CZ_smYjRzWyuEAE/review",
+      "visitUrl": "https://g.co/kgs/2aDvHfX"
+    },
+    {
+      "name": "Petit Hall",
+      "detailPage": "https://kprivesalon.com/best-hair-spa-in-petit-hall/",
+      "address": "Shop No.3, K Prive Salon, Petit Hall Shopping Centre, 66, Nepean Sea Rd, Vasant Vihar, Petit, Mumbai, Maharashtra 400006.",
+      "reviewUrl": "https://g.page/r/CfBrFScgux7pEAE/review",
+      "visitUrl": "https://g.co/kgs/6BMH6Vr"
+    },
+    {
+      "name": "Agripada",
+      "detailPage": "https://kprivesalon.com/best-microblading-service-in-kemps-corner/",
+      "address": "C1A Plot 20C, AnandRao Nair Road Opp. Agripada Police Station, Next To BP Petrol Pump Agripada, Mumbai Central, Mumbai, Maharashtra 400011.",
+      "reviewUrl": "https://g.page/r/CTGw2Zpln6GJEAE/review",
+      "visitUrl": "https://g.co/kgs/q4aueEM"
+    }
+  ],
+  "footer": {
+    "openingHours": [
+      {"location": "Gamdevi", "hours": "10:00 AM – 09:00 PM"},
+      {"location": "Pedder Road", "hours": "10:00 AM – 09:00 PM"},
+      {"location": "Nepeansea Road – PDP", "hours": "10:00 AM – 08:30 PM"},
+      {"location": "Nepeansea Road – Petit Hall", "hours": "10:00 AM – 08:30 PM"},
+      {"location": "Agripada, Mumbai Central", "hours": "10:00 AM – 09:00 PM"}
+    ],
+    "quickLinks": [
+      {"label": "Home", "url": "https://kprivesalon.com/"},
+      {"label": "About Us", "url": "https://kprivesalon.com/about-us-2/"},
+      {"label": "Services", "url": "https://kprivesalon.com/services/"},
+      {"label": "Offers", "url": "https://kprivesalon.com/offers/"},
+      {"label": "Gallery", "url": "https://kprivesalon.com/gallery/"},
+      {"label": "Rate Card", "url": "https://kprivesalon.com/rate-card/"},
+      {"label": "Our Branches", "url": "https://kprivesalon.com/our-branches/"},
+      {"label": "Blog", "url": "https://kprivesalon.com/blog/"},
+      {"label": "Contact Us", "url": "https://kprivesalon.com/contact-us/"}
+    ],
+    "contactEmail": "kprive.mumbai@gmail.com",
+    "phoneNumbers": [
+      {"label": "Gamdevi Shop", "display": "91361 26644", "tel": "+919136126644"},
+      {"label": "Pedder Road", "display": "95240 88088", "tel": "+919524088088"},
+      {"label": "Nepeansea Road (PDP)", "display": "77000 05662", "tel": "+917700005662"},
+      {"label": "Nepeansea Road (Petit Hall)", "display": "90900 30358", "tel": "+919090030358"},
+      {"label": "Agripada", "display": "70303 01064", "tel": "+917030301064"}
+    ],
+    "social": [
+      {"platform": "Instagram", "url": "https://www.instagram.com/kprivesalon/"},
+      {"platform": "Facebook", "url": "https://www.facebook.com/kprivesalongamdevi/"}
+    ]
+  }
+}

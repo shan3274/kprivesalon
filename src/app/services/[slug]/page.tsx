@@ -1,250 +1,279 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import {
-  navLinks,
-  quickLinks,
-  serviceDetailBySlug,
-  serviceDetails,
-} from "@/data/home";
+import { navLinks, quickLinks } from "@/data/home";
+import servicesData from "../../../../data/services.json";
 
-type PageProps = {
-  params: Promise<{
-    slug: string;
-  }>;
+type Props = {
+  params: Promise<{ slug: string }>;
 };
 
-type MediaProps = {
-  type: "image" | "video";
-  src: string;
-  poster?: string;
-};
-
-export function generateStaticParams() {
-  return serviceDetails.map((detail) => ({ slug: detail.slug }));
+interface Service {
+  slug: string;
+  title: string;
+  description: string;
+  longDescription: string;
+  image: string;
+  href: string;
+  features: string[];
+  highlights: string[];
+  benefits: string[];
+  process: string[];
+  duration: string;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const detail = serviceDetailBySlug[slug];
+const services: Service[] = servicesData.services as Service[];
 
-  if (!detail) {
+function getServiceBySlug(slug: string): Service | undefined {
+  return services.find((s) => s.slug === slug);
+}
+
+export async function generateStaticParams() {
+  return services.map((service) => ({
+    slug: service.slug,
+  }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
     return {
       title: "Service Not Found | K Privé Salon",
     };
   }
 
-  const title = `${detail.name} | K Privé Salon`;
-  const description = detail.summary;
-  const url = `https://kprivesalon.com/services/${detail.slug}`;
-
   return {
-    title,
-    description,
+    title: `${service.title} | K Privé Salon Services`,
+    description: service.description,
     alternates: {
-      canonical: `/services/${detail.slug}`,
+      canonical: `/services/${service.slug}`,
     },
     openGraph: {
-      title,
-      description,
-      url,
+      title: `${service.title} | K Privé Salon`,
+      description: service.description,
+      url: `https://kprivesalon.com/services/${service.slug}`,
+      images: [{ url: service.image }],
     },
   };
 }
 
-export default async function ServiceDetailPage({ params }: PageProps) {
+export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
-  const detail = serviceDetailBySlug[slug];
+  const service = getServiceBySlug(slug);
 
-  if (!detail) {
+  if (!service) {
     notFound();
   }
 
-  const { heroMedia } = detail;
+  const relatedServices = services.filter((s) => s.slug !== slug).slice(0, 3);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#fdf8ef] text-[#1f1a17]">
-      <div className="pointer-events-none absolute inset-x-0 top-[-22rem] -z-10 h-[32rem] bg-gradient-to-b from-[#fcf0dc] via-[#fdf5e7] to-transparent" />
-      <div className="pointer-events-none absolute right-[-12%] top-1/3 -z-10 h-72 w-72 rounded-full bg-[#c19a4a]/18 blur-3xl" />
-      <div className="pointer-events-none absolute left-[-15%] bottom-[-8rem] -z-10 h-96 w-96 rounded-full bg-[#f3e5cf] blur-3xl" />
+    <div className="relative min-h-screen overflow-hidden bg-transparent text-[#1f1a17]">
+      <div className="pointer-events-none absolute inset-x-0 top-[-18rem] -z-10 h-[28rem] bg-gradient-to-b from-[#fdf7ec] via-[#f7efe1] to-transparent" />
+      <div className="pointer-events-none absolute right-[-12%] top-1/4 -z-10 h-72 w-72 rounded-full bg-[#c19a4a]/18 blur-3xl" />
+      <div className="pointer-events-none absolute left-[-18%] bottom-[-6rem] -z-10 h-96 w-96 rounded-full bg-[#f5e6cf] blur-3xl" />
 
       <Header navLinks={navLinks} />
 
       <main className="pt-32 sm:pt-36 lg:pt-40">
-        <section className="relative px-6 sm:px-12 lg:px-24">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.1fr,0.9fr] lg:items-center">
-            <div className="space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">{detail.name}</p>
-              <h1 className="font-display text-4xl leading-tight text-[#1f1a17] sm:text-5xl lg:text-6xl">{detail.headline}</h1>
-              <p className="text-base leading-7 text-[#5f574f]">{detail.summary}</p>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/book-a-visit"
-                  className="inline-flex items-center justify-center rounded-full border border-[#c19a4a]/50 bg-[#c19a4a] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#d7b56a]"
-                >
-                  Reserve This Ritual
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center rounded-full border border-[#e6dccb] px-6 py-2.5 text-sm font-semibold text-[#5f574f] transition hover:border-[#c19a4a] hover:text-[#c19a4a]"
-                >
-                  Speak To Concierge
-                </Link>
-                {detail.externalHref ? (
-                  <Link
-                    href={detail.externalHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center rounded-full border border-[#f1e4cf] px-6 py-2.5 text-sm font-semibold text-[#c19a4a] transition hover:border-[#c19a4a]"
-                  >
-                    View On Main Site
-                  </Link>
-                ) : null}
-              </div>
-            </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] shadow-[0_32px_72px_rgba(31,26,23,0.15)]">
-              <Media media={heroMedia} alt={detail.name} />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/25 to-black/50" />
-              <div className="absolute bottom-6 left-6 right-6 text-white">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/70">Signature Preview</p>
-                <p className="mt-3 text-lg leading-snug text-white/90">Captured inside the K Privé studio experience.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="px-6 py-16 sm:px-12 lg:px-24">
-          <div className="mx-auto max-w-5xl">
-            <h2 className="font-display text-3xl text-[#1f1a17] sm:text-4xl">Why Guests Choose {detail.name}</h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              {detail.highlights.map((highlight) => (
-                <div
-                  key={highlight.title}
-                  className="rounded-3xl border border-[#f1e4cf] bg-white/90 p-6 text-[#5f574f] shadow-[0_20px_46px_rgba(31,26,23,0.1)]"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#b59c7a]">{detail.name}</p>
-                  <h3 className="mt-4 text-xl font-semibold text-[#1f1a17]">{highlight.title}</h3>
-                  <p className="mt-3 text-sm leading-6">{highlight.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-white/90 px-6 py-16 sm:px-12 lg:px-24">
-          <div className="mx-auto max-w-5xl">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">Signature Menu</p>
-                <h2 className="font-display text-3xl text-[#1f1a17] sm:text-4xl">Service Offerings</h2>
-              </div>
-              <Link
-                href="/book-a-visit"
-                className="inline-flex items-center text-sm font-semibold text-[#c19a4a] transition hover:text-[#a98140]"
-              >
-                Plan Your Session<span className="ml-2 text-base">→</span>
+        {/* Breadcrumb */}
+        <nav className="px-6 pb-8 sm:px-12 lg:px-24">
+          <ol className="mx-auto flex max-w-6xl items-center gap-2 text-sm text-[#6f655c]">
+            <li>
+              <Link href="/" className="transition hover:text-[#c19a4a]">
+                Home
               </Link>
-            </div>
-            <div className="mt-8 grid gap-6">
-              {detail.offerings.map((offering) => (
-                <div
-                  key={offering.name}
-                  className="rounded-2xl border border-[#f1e4cf] bg-[#fdf5e7] px-6 py-5 text-[#5f574f] shadow-[0_20px_40px_rgba(31,26,23,0.08)]"
-                >
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <h3 className="text-lg font-semibold text-[#1f1a17]">{offering.name}</h3>
-                      <p className="mt-2 text-sm leading-6">{offering.description}</p>
-                    </div>
-                    <div className="flex flex-col items-start gap-1 text-sm text-[#9c8d7f] sm:items-end">
-                      {offering.duration ? <span>{offering.duration}</span> : null}
-                      {offering.price ? <span className="text-[#c19a4a]">{offering.price}</span> : null}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+            </li>
+            <li>/</li>
+            <li>
+              <Link href="/services" className="transition hover:text-[#c19a4a]">
+                Services
+              </Link>
+            </li>
+            <li>/</li>
+            <li className="text-[#1f1a17]">{service.title}</li>
+          </ol>
+        </nav>
 
-        <section className="px-6 py-16 sm:px-12 lg:px-24">
-          <div className="mx-auto grid max-w-5xl gap-16 lg:grid-cols-[1fr,0.8fr]">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">Your Ritual Flow</p>
-              <h2 className="font-display text-3xl text-[#1f1a17] sm:text-4xl">The Experience, Step By Step</h2>
-              <div className="mt-8 space-y-6">
-                {detail.ritualFlow.map((step, index) => (
-                  <div key={step.title} className="rounded-2xl border border-[#f1e4cf] bg-white/90 p-6 shadow-[0_18px_40px_rgba(31,26,23,0.08)]">
-                    <div className="flex items-baseline gap-4">
-                      <span className="text-sm font-semibold uppercase tracking-[0.3em] text-[#b59c7a]">
-                        Step {index + 1}
-                      </span>
-                      <h3 className="text-lg font-semibold text-[#1f1a17]">{step.title}</h3>
-                    </div>
-                    <p className="mt-3 text-sm leading-6 text-[#5f574f]">{step.description}</p>
-                  </div>
+        {/* Service Hero */}
+        <section className="px-6 pb-16 sm:px-12 lg:px-24">
+          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-start">
+            {/* Service Image */}
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#fdf8ef] shadow-[0_24px_60px_rgba(31,26,23,0.14)] ring-1 ring-[#f1e4cf]/80">
+              <Image
+                src={service.image}
+                alt={service.title}
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                priority
+              />
+            </div>
+
+            {/* Service Info */}
+            <div className="space-y-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">
+                  K Privé Services
+                </p>
+                <h1 className="font-display mt-3 text-3xl text-[#1f1a17] sm:text-4xl lg:text-5xl">
+                  {service.title}
+                </h1>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <svg className="h-5 w-5 text-[#c19a4a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span className="text-base font-medium text-[#5f574f]">{service.duration}</span>
+              </div>
+
+              <p className="text-base leading-7 text-[#5f574f]">{service.longDescription}</p>
+
+              {/* Highlights */}
+              <div className="flex flex-wrap gap-2">
+                {service.highlights.map((hl) => (
+                  <span
+                    key={hl}
+                    className="rounded-full bg-[#fdf8ef] px-4 py-1.5 text-sm font-medium text-[#6f655c] ring-1 ring-[#efe3d1]"
+                  >
+                    {hl}
+                  </span>
                 ))}
               </div>
-            </div>
-            <div className="space-y-10">
-              <div className="rounded-3xl border border-[#f1e4cf] bg-[#fdf5e7] p-6 shadow-[0_20px_40px_rgba(31,26,23,0.08)]">
-                <h3 className="text-xl font-semibold text-[#1f1a17]">Add-On Indulgences</h3>
-                <p className="mt-2 text-sm leading-6 text-[#5f574f]">
-                  Elevate your ritual with curated enhancements. Our concierge confirms availability during booking.
-                </p>
-                <div className="mt-5 space-y-4">
-                  {detail.addOns.map((addon) => (
-                    <div key={addon.title} className="border-t border-[#eadfcc] pt-4 first:border-t-0 first:pt-0">
-                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                        <h4 className="text-base font-semibold text-[#1f1a17]">{addon.title}</h4>
-                        {addon.price ? <span className="text-sm text-[#c19a4a]">{addon.price}</span> : null}
-                      </div>
-                      <p className="text-sm leading-6 text-[#5f574f]">{addon.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
 
-              <div className="rounded-3xl border border-[#f1e4cf] bg-white/95 p-6 shadow-[0_20px_40px_rgba(31,26,23,0.08)]">
-                <h3 className="text-xl font-semibold text-[#1f1a17]">FAQs</h3>
-                <div className="mt-5 space-y-4">
-                  {detail.faqs.map((faq) => (
-                    <details key={faq.question} className="group rounded-2xl border border-[#eadfcc] bg-[#fdf8ef] p-4 text-sm text-[#5f574f]">
-                      <summary className="cursor-pointer text-base font-semibold text-[#1f1a17]">
-                        {faq.question}
-                      </summary>
-                      <p className="mt-3 leading-6">{faq.answer}</p>
-                    </details>
-                  ))}
-                </div>
+              {/* CTA Buttons */}
+              <div className="flex flex-wrap gap-4 pt-4">
+                <Link
+                  href="/book-a-visit"
+                  className="inline-flex items-center justify-center rounded-full bg-[#c19a4a] px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-[#d7b56a]"
+                >
+                  Book This Service
+                </Link>
+                <Link
+                  href="https://wa.me/919136126644"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center rounded-full border border-[#c19a4a]/40 bg-white px-8 py-3.5 text-sm font-semibold text-[#c19a4a] transition hover:bg-[#f7e8cf]"
+                >
+                  Ask Concierge
+                </Link>
               </div>
             </div>
           </div>
         </section>
 
+        {/* Service Details Cards */}
+        <section className="px-6 pb-20 sm:px-12 lg:px-24">
+          <div className="mx-auto max-w-6xl">
+            <div className="grid gap-8 md:grid-cols-3">
+              {/* Features */}
+              <div className="rounded-3xl bg-white p-8 shadow-[0_16px_40px_rgba(31,26,23,0.1)] ring-1 ring-[#f1e4cf]/80">
+                <h3 className="font-display text-xl text-[#1f1a17]">What&apos;s Included</h3>
+                <ul className="mt-5 space-y-3">
+                  {service.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm text-[#5f574f]">
+                      <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#c19a4a]" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Benefits */}
+              <div className="rounded-3xl bg-white p-8 shadow-[0_16px_40px_rgba(31,26,23,0.1)] ring-1 ring-[#f1e4cf]/80">
+                <h3 className="font-display text-xl text-[#1f1a17]">Benefits</h3>
+                <ul className="mt-5 space-y-3">
+                  {service.benefits.map((benefit, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm text-[#5f574f]">
+                      <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#c19a4a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                      {benefit}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Process */}
+              <div className="rounded-3xl bg-white p-8 shadow-[0_16px_40px_rgba(31,26,23,0.1)] ring-1 ring-[#f1e4cf]/80">
+                <h3 className="font-display text-xl text-[#1f1a17]">Our Process</h3>
+                <ol className="mt-5 space-y-3">
+                  {service.process.map((step, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm text-[#5f574f]">
+                      <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#fdf8ef] text-xs font-semibold text-[#c19a4a] ring-1 ring-[#efe3d1]">
+                        {idx + 1}
+                      </span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Related Services */}
         <section className="px-6 pb-24 sm:px-12 lg:px-24">
-          <div className="mx-auto flex max-w-4xl flex-col items-center gap-5 rounded-3xl border border-[#f1e4cf] bg-white/90 px-8 py-10 text-center shadow-[0_24px_68px_rgba(31,26,23,0.12)]">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">Plan Your Visit</p>
-            <h2 className="font-display text-3xl text-[#1f1a17] sm:text-4xl">Ready to craft your {detail.name} experience?</h2>
-            <p className="max-w-2xl text-sm leading-7 text-[#5f574f]">
-              Our concierge can sequence multiple rituals, arrange private suites, and coordinate travel-ready glam squads. Share
-              your celebration timeline and we will choreograph the rest.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
+          <div className="mx-auto max-w-6xl">
+            <div className="flex items-end justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">
+                  Explore More
+                </p>
+                <h2 className="font-display mt-3 text-2xl text-[#1f1a17] sm:text-3xl">
+                  Other Services You May Like
+                </h2>
+              </div>
               <Link
-                href="/book-a-visit"
-                className="inline-flex items-center justify-center rounded-full border border-[#c19a4a]/60 bg-[#c19a4a] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#d7b56a]"
+                href="/services"
+                className="hidden text-sm font-semibold text-[#c19a4a] transition hover:text-[#8c6a2f] sm:inline-flex"
               >
-                Book Now
+                View All Services →
               </Link>
+            </div>
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedServices.map((relService) => (
+                <Link
+                  key={relService.slug}
+                  href={`/services/${relService.slug}`}
+                  className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_16px_40px_rgba(31,26,23,0.1)] ring-1 ring-[#f1e4cf]/80 transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_55px_rgba(31,26,23,0.14)]"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#fdf8ef]">
+                    <Image
+                      src={relService.image}
+                      alt={relService.title}
+                      fill
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                      sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-semibold text-[#1f1a17]">{relService.title}</h3>
+                    <p className="mt-1 text-xs text-[#6f655c] line-clamp-2">{relService.description}</p>
+                    <div className="mt-3 flex items-center gap-1 text-xs font-semibold text-[#c19a4a]">
+                      View Details
+                      <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-8 text-center sm:hidden">
               <Link
-                href="tel:+919136126644"
-                className="inline-flex items-center justify-center rounded-full border border-[#e6dccb] px-6 py-2.5 text-sm font-semibold text-[#5f574f] transition hover:border-[#c19a4a] hover:text-[#c19a4a]"
+                href="/services"
+                className="text-sm font-semibold text-[#c19a4a] transition hover:text-[#8c6a2f]"
               >
-                Call +91 91361 26644
+                View All Services →
               </Link>
             </div>
           </div>
@@ -253,38 +282,5 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       <Footer quickLinks={quickLinks} />
     </div>
-  );
-}
-
-type MediaComponentProps = {
-  media: MediaProps;
-  alt: string;
-};
-
-function Media({ media, alt }: MediaComponentProps) {
-  if (media.type === "image") {
-    return (
-      <Image
-        src={media.src}
-        alt={alt}
-        fill
-        className="object-cover"
-        sizes="(min-width: 1280px) 560px, (min-width: 768px) 50vw, 100vw"
-        priority
-      />
-    );
-  }
-
-  return (
-    <video
-      className="h-full w-full object-cover"
-      src={media.src}
-      poster={media.poster}
-      muted
-      loop
-      playsInline
-      autoPlay
-      preload="metadata"
-    />
   );
 }

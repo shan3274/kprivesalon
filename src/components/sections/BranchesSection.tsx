@@ -1,10 +1,65 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Branch } from "@/data/home";
+import type { HomepageBranch } from "@/data/homepageContent";
+import type { Branch as LegacyBranch } from "@/data/home";
+
+type BranchVariants = HomepageBranch | LegacyBranch;
 
 type BranchesSectionProps = {
-  branches: Branch[];
+  branches: BranchVariants[];
 };
+
+type NormalizedBranch = {
+  name: string;
+  address: string;
+  visitUrl: string;
+  reviewUrl: string;
+  detailUrl: string;
+  phone?: {
+    display: string;
+    tel: string;
+  };
+};
+
+function isHomepageBranch(branch: BranchVariants): branch is HomepageBranch {
+  return "visitUrl" in branch;
+}
+
+function sanitizeTel(value: string) {
+  return value.replace(/[^+\d]/g, "");
+}
+
+function normalizeBranch(branch: BranchVariants): NormalizedBranch {
+  if (isHomepageBranch(branch)) {
+    return {
+      name: branch.name,
+      address: branch.address,
+      visitUrl: branch.visitUrl,
+      reviewUrl: branch.reviewUrl,
+      detailUrl: branch.detailPage,
+      phone: branch.phone
+        ? {
+            display: branch.phone.display,
+            tel: branch.phone.tel,
+          }
+        : undefined,
+    };
+  }
+
+  return {
+    name: branch.name,
+    address: branch.address,
+    visitUrl: branch.mapUrl ?? branch.reviewUrl ?? "/our-branches",
+    reviewUrl: branch.reviewUrl ?? branch.mapUrl ?? "/our-branches",
+    detailUrl: "/our-branches",
+    phone: branch.phone
+      ? {
+          display: branch.phone,
+          tel: sanitizeTel(branch.phone),
+        }
+      : undefined,
+  };
+}
 
 const branchMedia: Record<string, { src: string; accent: string }> = {
   Gamdevi: {
@@ -69,7 +124,8 @@ export function BranchesSection({ branches }: BranchesSectionProps) {
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
-          {branches.map((branch) => {
+          {branches.map((branchData) => {
+            const branch = normalizeBranch(branchData);
             const media = branchMedia[branch.name] ?? {
               src: "https://images.pexels.com/photos/3993446/pexels-photo-3993446.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1",
               accent: "#f1e4ce",
@@ -101,21 +157,23 @@ export function BranchesSection({ branches }: BranchesSectionProps) {
                       {branch.name}
                     </span>
                     <p className="text-sm leading-6 text-white/80">{branch.address}</p>
-                    <a
-                      href={`tel:${branch.phone.replace(/[^+\d]/g, "")}`}
-                      className="inline-flex text-sm font-medium text-[#f7dba0] transition hover:text-white"
-                    >
-                      {branch.phone}
-                    </a>
+                    {branch.phone ? (
+                      <a
+                        href={`tel:${branch.phone.tel}`}
+                        className="inline-flex text-sm font-medium text-[#f7dba0] transition hover:text-white"
+                      >
+                        {branch.phone.display}
+                      </a>
+                    ) : null}
                   </div>
                   <div className="mt-6 flex flex-wrap gap-3 text-sm">
                     <Link
-                      href={branch.mapUrl}
+                      href={branch.visitUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center rounded-full border border-white/30 px-4 py-2 text-white transition hover:bg-white/20"
                     >
-                      View on Map
+                      Visit Location
                     </Link>
                     <Link
                       href={branch.reviewUrl}
@@ -124,6 +182,14 @@ export function BranchesSection({ branches }: BranchesSectionProps) {
                       className="inline-flex items-center rounded-full border border-white/30 px-4 py-2 text-white transition hover:bg-white/20"
                     >
                       Reviews
+                    </Link>
+                    <Link
+                      href={branch.detailUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center rounded-full border border-white/30 px-4 py-2 text-white transition hover:bg-white/20"
+                    >
+                      Explore Salon
                     </Link>
                   </div>
                 </div>

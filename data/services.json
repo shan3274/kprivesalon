@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "Our Services | K Privé Salon",
+    "description": "Premium beauty and wellness services including hair, skin, nail, and SPA treatments at KPRIVE Salon Mumbai."
+  },
+  "hero": {
+    "tagline": "OUR SERVICES",
+    "headline": "Your Satisfaction Is Our Priority",
+    "description": "At KPRIVE Salon, we provide premium beauty and wellness services including hair, skin, nail, and SPA techniques. Our expert stylists and beauty professionals craft and deliver customized spa therapy sessions and other services like haircuts, makeup, and even facials with an unmatched touch of luxury."
+  },
+  "intro": {
+    "title": "Experience the Best Salon Services Under One Roof",
+    "description1": "At KPRIVE Salon, we provide premium beauty and wellness services including hair, skin, nail, and SPA techniques. Our expert stylists and beauty professionals craft and deliver customized spa therapy sessions and other services like haircuts, makeup, and even facials with an unmatched touch of luxury. You will always feel refreshed and confident because we use beauty products of the highest quality and advanced techniques that leave people feeling and looking radiant.",
+    "description2": "You can take advantage of our comprehensive hair salon packages that include state-of-the-art styling haircuts, coloring, keratin treatment, deep conditioning, and many more to take your shine to the next level. Restore your natural glow by treating your skin to our facials, anti-aging treatments, and skin-brightening therapies. Our Nail care services includes elegant gel manicures and pedicures with chic nail art extensions. Bridal and party makeup, eyelash extensions, and eyebrow shaping are done with precision and care, granting you the ability to stand out regardless of the event."
+  },
+  "services": [
+    {
+      "slug": "nail-care",
+      "title": "Nail Care",
+      "description": "Elegant gel manicures and pedicures with chic nail art extensions. Our nail technicians use premium products for long-lasting, stunning results.",
+      "longDescription": "Transform your nails into works of art with our premium nail care services. Our skilled nail technicians combine creativity with precision, using only salon-grade products that ensure lasting beauty. From classic manicures to elaborate nail art, we cater to every style preference.",
+      "image": "https://kprivesalon.com/wp-content/uploads/elementor/thumbs/g26f5375e43540e4b41de1bc73a7018134fc203df89ab723794251c93349bc89606bcea8fb32a9e86abca89611a5c6f30_1280-635261-qpndpkm97zuotrjhf7t4sao72ltq2k7enn8f6bedxs.jpg",
+      "href": "/services/nail-care",
+      "features": ["Gel Manicure", "Gel Pedicure", "Nail Art", "Nail Extensions", "French Tips"],
+      "highlights": ["Premium Products", "Expert Technicians", "Long-lasting Results", "Hygienic Tools"],
+      "benefits": ["Strengthens natural nails", "Long-lasting color and shine", "Promotes nail health", "Relaxing hand and foot massage included"],
+      "process": ["Consultation on desired style", "Nail preparation and shaping", "Cuticle care and treatment", "Application of chosen service", "Finishing touches and aftercare tips"],
+      "duration": "45-90 mins"
+    },
+    {
+      "slug": "hair-care",
+      "title": "Hair Care",
+      "description": "State-of-the-art styling haircuts, coloring, keratin treatment, deep conditioning, and more to take your shine to the next level.",
+      "longDescription": "Our expert stylists bring years of experience and continuous training to deliver exceptional hair care services. Whether you're looking for a fresh cut, vibrant color, or restorative treatments, we use premium products and techniques to ensure your hair looks and feels its absolute best.",
+      "image": "https://kprivesalon.com/wp-content/uploads/elementor/thumbs/g3e5d58fc30dbc6f798ef752b455fed0df4f271483799b843bad060b31b51569493ea810fc0f30f081f2f56d20f8cf91ebefe1a53437e8d1163cec79df6e52691_1280-5473204-qpndkm0x5h27juqwe2m0mjqm7e9zg2ien3a5zqr6s0.jpg",
+      "href": "/services/hair-care",
+      "features": ["Haircuts & Styling", "Hair Coloring", "Keratin Treatment", "Deep Conditioning", "Hair Spa"],
+      "highlights": ["Premium Hair Products", "Certified Stylists", "Personalized Consultation", "Latest Techniques"],
+      "benefits": ["Healthier, shinier hair", "Professional styling expertise", "Damage repair and prevention", "Customized treatments for your hair type"],
+      "process": ["Hair analysis and consultation", "Shampoo and conditioning", "Service application", "Styling and finishing", "Home care recommendations"],
+      "duration": "30-180 mins"
+    },
+    {
+      "slug": "pmu",
+      "title": "PMU (Permanent Makeup)",
+      "description": "Professional permanent makeup services including microblading, lip blushing, and eyeliner for a flawless, long-lasting look.",
+      "longDescription": "Wake up with perfect brows, lips, and liner every day with our professional permanent makeup services. Our certified PMU artists use advanced techniques and high-quality pigments to create natural-looking, long-lasting results tailored to your features and preferences.",
+      "image": "https://kprivesalon.com/wp-content/uploads/elementor/thumbs/GFXToolz767755-scaled-qy3zny002e7f8pqnd3zv4ux1q772ac3hfdamw9i4nk.jpg",
+      "href": "/services/pmu",
+      "features": ["Microblading", "Lip Blushing", "Permanent Eyeliner", "Eyebrow Enhancement", "Touch-ups"],
+      "highlights": ["Certified PMU Artists", "Premium Pigments", "Natural Results", "Hygienic Procedures"],
+      "benefits": ["Save time on daily makeup", "Smudge-proof and waterproof", "Enhanced natural features", "Customized to your face shape"],
+      "process": ["Consultation and design", "Numbing application", "Pigment color selection", "Precise application", "Aftercare instructions"],
+      "duration": "90-180 mins"
+    },
+    {
+      "slug": "skin-care",
+      "title": "Skin Care",
+      "description": "Restore your natural glow with our facials, anti-aging treatments, and skin-brightening therapies using premium products.",
+      "longDescription": "Reveal your skin's natural radiance with our comprehensive skin care treatments. Our estheticians analyze your skin type and concerns to provide customized facials and treatments using premium, dermatologically-tested products that deliver visible results.",
+      "image": "https://kprivesalon.com/wp-content/uploads/elementor/thumbs/gd8827070d48386b268327e362383224c4c312823ad5279b3b7d2fa144be2f263e7f5d84d240189899c8af9d6c537c897111012c46e14cfcb7ee3339b82f201f1_1280-2771001-qpndfxrt64nvtnjaojvsq873vfba68ygbyi937onps.jpg",
+      "href": "/services/skin-care",
+      "features": ["Facials", "Anti-Aging", "Skin Brightening", "Cleanup", "De-Tan"],
+      "highlights": ["Dermatologist Approved", "Premium Products", "Customized Treatments", "Visible Results"],
+      "benefits": ["Deep cleansing and hydration", "Reduced fine lines and wrinkles", "Even skin tone", "Relaxation and rejuvenation"],
+      "process": ["Skin analysis", "Deep cleansing", "Treatment application", "Massage and relaxation", "Moisturizing and sun protection"],
+      "duration": "45-90 mins"
+    },
+    {
+      "slug": "bridal-makeup",
+      "title": "Bridal & Party Makeup",
+      "description": "Professional bridal and party makeup done with precision and care, making you stand out on your special occasion.",
+      "longDescription": "Your special day deserves nothing but perfection. Our expert makeup artists specialize in creating stunning bridal and party looks that photograph beautifully and last all day. We offer pre-bridal packages to ensure you're glowing from the engagement to the reception.",
+      "image": "https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "href": "/services/bridal-makeup",
+      "features": ["Bridal Makeup", "Party Makeup", "HD Makeup", "Airbrush Makeup", "Pre-Bridal Packages"],
+      "highlights": ["Expert Makeup Artists", "Long-lasting Formulas", "Camera-Ready Finish", "Trial Sessions Available"],
+      "benefits": ["Flawless, long-lasting look", "Photographs beautifully", "Customized to your style", "Stress-free experience"],
+      "process": ["Consultation and trial", "Skin preparation", "Base and foundation", "Eyes, lips, and contouring", "Final touches and setting"],
+      "duration": "60-120 mins"
+    },
+    {
+      "slug": "spa",
+      "title": "SPA & Wellness",
+      "description": "Customized spa therapy sessions for complete relaxation and rejuvenation. Experience luxury with our range of spa treatments.",
+      "longDescription": "Escape the daily stress and immerse yourself in pure relaxation at our spa. Our trained therapists offer a range of treatments designed to restore balance to your body and mind. Using premium aromatherapy oils and techniques, we create a personalized wellness experience.",
+      "image": "https://images.pexels.com/photos/3757952/pexels-photo-3757952.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "href": "/services/spa",
+      "features": ["Body Massage", "Aromatherapy", "Body Wraps", "Scrubs & Polishing", "Relaxation Therapy"],
+      "highlights": ["Trained Therapists", "Premium Aromatherapy", "Relaxing Ambience", "Customized Sessions"],
+      "benefits": ["Stress relief and relaxation", "Improved circulation", "Muscle tension release", "Skin nourishment and glow"],
+      "process": ["Welcome and consultation", "Ambience preparation", "Body treatment application", "Massage and therapy", "Relaxation time and refreshments"],
+      "duration": "60-120 mins"
+    }
+  ]
+}

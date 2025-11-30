@@ -40,7 +40,7 @@ export type HeroSlide = HeroContentSlide | HeroVideoSlide | HeroImageSlide;
 export const HERO_AUTOPLAY_DELAY = 7000;
 
 export const navLinks: NavLink[] = [
-  { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Offers", href: "/offers" },

@@ -1,11 +1,13 @@
 import Link from "next/link";
-import type { QuickLink } from "@/data/home";
+import type { HomepageOpeningHour, HomepageQuickLink } from "@/data/homepageContent";
+import type { QuickLink as LegacyQuickLink } from "@/data/home";
 
 type FooterProps = {
-  quickLinks: QuickLink[];
+  quickLinks: Array<HomepageQuickLink | LegacyQuickLink>;
+  openingHours?: HomepageOpeningHour[];
 };
 
-export function Footer({ quickLinks }: FooterProps) {
+export function Footer({ quickLinks, openingHours = [] }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -22,22 +24,26 @@ export function Footer({ quickLinks }: FooterProps) {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#b59c7a]">Quick Links</p>
             <ul className="mt-4 space-y-3 text-sm text-[#5f574f]">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} target="_blank" rel="noreferrer" className="transition hover:text-[#c19a4a]">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {quickLinks.map((link) => {
+                const href = "url" in link ? link.url : link.href;
+                return (
+                  <li key={link.label}>
+                    <Link href={href} target="_blank" rel="noreferrer" className="transition hover:text-[#c19a4a]">
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#b59c7a]">Hours</p>
             <ul className="mt-4 space-y-3 text-sm text-[#5f574f]">
-              <li>Gamdevi · 10:00 AM – 09:00 PM</li>
-              <li>Pedder Road · 10:00 AM – 09:00 PM</li>
-              <li>Nepeansea Road · 10:00 AM – 08:30 PM</li>
-              <li>Agripada · 10:00 AM – 09:00 PM</li>
+              {openingHours.map((entry) => (
+                <li key={entry.location}>
+                  {entry.location} · {entry.hours}
+                </li>
+              ))}
             </ul>
           </div>
         </div>

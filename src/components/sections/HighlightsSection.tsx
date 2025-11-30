@@ -1,103 +1,104 @@
 import Image from "next/image";
-import Link from "next/link";
-import type { SignatureHighlight } from "@/data/home";
+import type { HomepageNewServices } from "@/data/homepageContent";
 
 type HighlightsSectionProps = {
-  highlights: SignatureHighlight[];
+  newServices: HomepageNewServices;
 };
 
-const highlightMedia: Record<string, { type: "image" | "video"; src: string; poster?: string }> = {
-  "Microblading & Lip Blushing": {
-    type: "video",
-    src: "https://www.pexels.com/download/video/3997802/",
-    poster: "https://images.pexels.com/photos/3993115/pexels-photo-3993115.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1",
-  },
-  "Red Carpet Finishing": {
-    type: "image",
-    src: "https://images.pexels.com/photos/1654834/pexels-photo-1654834.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1",
-  },
-  "Private Bridal Command": {
-    type: "video",
-    src: "https://www.pexels.com/download/video/3996971/",
-    poster: "https://images.pexels.com/photos/3993308/pexels-photo-3993308.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1",
-  },
-};
+export function HighlightsSection({ newServices }: HighlightsSectionProps) {
+  const [primaryImage, secondaryImage = primaryImage] = newServices.assets.images;
 
-export function HighlightsSection({ highlights }: HighlightsSectionProps) {
   return (
     <section id="highlights" className="scroll-mt-32 px-6 pb-24 sm:px-12 sm:scroll-mt-36 lg:px-24 lg:scroll-mt-40">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">Newly Launched</p>
-            <h2 className="font-display mt-4 text-4xl text-[#1f1a17] sm:text-5xl">
-              Progressive beauty labs delivering next-generation transformations.
-            </h2>
-        </div>
-          <p className="max-w-lg text-sm leading-6 text-[#6f655c]">
-            Elevate your ritual with haute innovations—from hyperreal permanent makeup to signature finishing studios. Every
-            service is executed with clinical precision, premium formulations, and artisanal detail.
-          </p>
-        </div>
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
-        {highlights.map((highlight) => (
-          <div
-            key={highlight.title}
-            className="group relative flex h-[360px] flex-col justify-end overflow-hidden rounded-2xl ring-1 ring-[#f5dfbf]/80 shadow-[0_20px_46px_rgba(31,26,23,0.16)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_58px_rgba(31,26,23,0.2)]"
-          >
-            {(() => {
-              const media = highlightMedia[highlight.title];
-              if (!media) return null;
-              if (media.type === "image") {
-                return (
-                  <Image
-                    src={media.src}
-                    alt={highlight.title}
-                    fill
-                    className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                  />
-                );
-              }
-              return (
-                <video
-                  className="absolute inset-0 h-full w-full object-cover"
-                  src={media.src}
-                  poster={media.poster}
-                  muted
-                  loop
-                  playsInline
-                  autoPlay
-                  preload="metadata"
-                />
-              );
-            })()}
+      <div className="rounded-[26px] border border-[#eee1cb] bg-white/70 p-8 shadow-[0_16px_44px_rgba(31,26,23,0.1)] sm:p-12">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr,0.9fr] lg:items-start">
+          <div className="space-y-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#c19a4a]">New Launch</p>
+              <h2 className="font-display mt-3 text-4xl text-[#1f1a17] sm:text-5xl">{newServices.heading}</h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[#5f574f]">
+                Built around <span className="font-semibold text-[#c19a4a]">{newServices.highlight}</span>—our new permanent
+                makeup lab designed for understated polish and easy upkeep.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <InfoChip label="Ritual Flow" value="Consult · Mapping · Reveal" />
+              <InfoChip label="Ideal Guest" value="Destination brides · Glow minimalists" />
+              <InfoChip label="Aftercare" value="Hydrating veil · 48hr downtime" />
+              <InfoChip label="Suite" value="Gamdevi PMU Studio" />
+            </div>
+            <p className="text-sm leading-6 text-[#6f655c]">
+              Calm lighting, custom pigments, and featherlight pressure keep every reveal modern and camera ready.
+            </p>
+          </div>
 
-            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/55 to-black/80 transition duration-500 group-hover:via-black/45 group-hover:to-black/72" />
-
-            {highlight.tag ? (
-              <span className="absolute right-5 top-5 z-10 inline-flex items-center rounded-full border border-white/40 bg-white/15 px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-white">
-                {highlight.tag}
-              </span>
-            ) : null}
-
-            <div className="relative z-10 flex h-full flex-col justify-between p-7 text-white">
-              <div className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/70">Newly Launched</p>
-                <h3 className="font-display text-2xl leading-snug">{highlight.title}</h3>
-                <p className="text-sm leading-6 text-white/80">{highlight.description}</p>
-              </div>
-              <Link
-                href={highlight.href}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex items-center self-start rounded-full bg-white/15 px-5 py-2 text-sm font-medium text-[#f7dba0] transition hover:bg-white/25 hover:text-white"
-              >
-                Reserve This Experience<span className="ml-2 text-base">→</span>
-              </Link>
+          <div className="grid gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <MediaCard type="video" poster={primaryImage} src={newServices.assets.video} label="Studio Reel" />
+              <MediaCard type="image" poster={secondaryImage} label="Detail Still" />
+            </div>
+            <div className="rounded-[22px] border border-[#f3e4cf] bg-white px-5 py-4 text-sm leading-6 text-[#5f574f]">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#b59c7a]">Concierge note</p>
+              <p className="mt-2">
+                Booking now open with micro-consult slots every Thursday & Sunday. Limited to eight guests per week for a
+                bespoke finish.
+              </p>
+              <p className="mt-3 text-xs uppercase tracking-[0.28em] text-[#c19a4a]">WhatsApp concierge to reserve</p>
             </div>
           </div>
-        ))}
+        </div>
       </div>
     </section>
+  );
+}
+
+type MediaCardProps = {
+  type: "video" | "image";
+  src?: string;
+  poster: string;
+  label: string;
+};
+
+function MediaCard({ type, src, poster, label }: MediaCardProps) {
+  return (
+    <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] border border-[#f5dfbf]/90 bg-[#faf5ec]">
+      {type === "video" ? (
+        <video
+          className="h-full w-full object-cover"
+          src={src}
+          poster={poster}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="metadata"
+        />
+      ) : (
+        <Image
+          src={poster}
+          alt={label}
+          fill
+          className="object-cover"
+          sizes="(min-width: 1024px) 280px, (min-width: 640px) 40vw, 100vw"
+        />
+      )}
+      <div className="absolute left-4 top-4 inline-flex rounded-full border border-white/60 bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.28em] text-[#5f574f]">
+        {label}
+      </div>
+    </div>
+  );
+}
+
+type InfoChipProps = {
+  label: string;
+  value: string;
+};
+
+function InfoChip({ label, value }: InfoChipProps) {
+  return (
+    <div className="rounded-[18px] border border-[#efe3d1] bg-white px-4 py-3 text-sm text-[#5f574f]">
+      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#b59c7a]">{label}</p>
+      <p className="mt-2 text-base text-[#1f1a17]">{value}</p>
+    </div>
   );
 }
