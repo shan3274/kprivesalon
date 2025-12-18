@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import type { HeroSlide } from "@/data/home";
 
 type HeroCarouselProps = {
@@ -13,6 +14,7 @@ type HeroCarouselProps = {
 export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [direction, setDirection] = useState(1);
   const slideCount = slides.length;
 
   useEffect(() => {
@@ -26,6 +28,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
     }
 
     const timer = window.setInterval(() => {
+      setDirection(1);
       setActiveSlide((previous) => (previous + 1) % slideCount);
     }, autoplayDelay);
 
@@ -33,11 +36,20 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
   }, [slideCount, autoplayDelay, isPaused]);
 
   const goToSlide = (index: number) => {
+    setDirection(index > activeSlide ? 1 : -1);
     setActiveSlide((index + slideCount) % slideCount);
   };
 
-  const handlePrevious = () => goToSlide(activeSlide - 1);
-  const handleNext = () => goToSlide(activeSlide + 1);
+  const handlePrevious = () => {
+    setDirection(-1);
+    goToSlide(activeSlide - 1);
+  };
+  
+  const handleNext = () => {
+    setDirection(1);
+    goToSlide(activeSlide + 1);
+  };
+  
   const pauseCarousel = () => setIsPaused(true);
   const resumeCarousel = () => setIsPaused(false);
 
@@ -46,180 +58,400 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
 
   const controlButtonClass =
     activeTheme === "light"
-      ? "inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#c19a4a]/35 bg-white text-[20px] text-[#1f1a17] shadow-[0_12px_28px_rgba(31,26,23,0.12)] transition hover:bg-[#f7e8cf] focus:outline-none focus-visible:ring focus-visible:ring-[#c19a4a]/60"
-      : "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/10 text-[20px] text-white backdrop-blur transition hover:bg-white/20 focus:outline-none focus-visible:ring focus-visible:ring-white/70";
+      ? "inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#c19a4a] text-2xl text-white transition hover:bg-[#a8874a] shadow-lg hover:scale-110"
+      : "inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-2xl text-white backdrop-blur transition hover:bg-white/30 shadow-lg hover:scale-110";
 
-  const indicatorActiveClass = activeTheme === "light" ? "bg-[#c19a4a]" : "bg-white";
-  const indicatorInactiveClass =
-    activeTheme === "light"
-      ? "bg-[#c19a4a]/35 hover:bg-[#c19a4a]/65"
-      : "bg-white/50 hover:bg-white/70";
+  const slideVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? 800 : -800,
+      opacity: 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+    },
+    exit: (direction: number) => ({
+      x: direction > 0 ? -800 : 800,
+      opacity: 0,
+    }),
+  };
+
+  const springTransition = {
+    type: "tween" as const,
+    duration: 0.5,
+    ease: [0.25, 0.1, 0.25, 1],
+  };
 
   return (
-    <section id="home" className="px-0 pb-0">
+    <section id="home" className="px-0 pb-10 sm:pb-20">
       <div className="relative">
         <div
-          className="group relative h-screen w-full overflow-hidden bg-[#fdf7ec]"
+          className="group relative min-h-[100svh] sm:min-h-[calc(100vh)] w-full overflow-hidden bg-[#fdf9f3]"
           role="region"
           aria-roledescription="carousel"
           aria-label="Featured experiences"
           aria-live="polite"
-          onPointerEnter={pauseCarousel}
-          onPointerLeave={resumeCarousel}
-          onPointerDown={pauseCarousel}
-          onPointerUp={resumeCarousel}
-          onFocusCapture={pauseCarousel}
-          onBlurCapture={resumeCarousel}
         >
-          {slides.map((slide, index) => {
-            const isActive = index === activeSlide;
-            const isContent = slide.type === "content";
-
-            const eyebrowClass = isContent
-              ? "text-xs font-semibold uppercase tracking-[0.4em] text-[#c19a4a]"
-              : "text-xs font-semibold uppercase tracking-[0.4em] text-white/70";
-            const descriptionClass = isContent
-              ? "max-w-2xl text-sm leading-6 text-[#5f574f] sm:text-base"
-              : "max-w-xl text-sm leading-6 text-white/80 sm:text-base";
-            const primaryButtonClass = isContent
-              ? "inline-flex items-center justify-center rounded-full bg-[#c19a4a] px-8 py-3 text-sm font-semibold text-white transition hover:bg-[#d7b56a]"
-              : "inline-flex items-center justify-center rounded-full bg-white/20 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/30";
-            const secondaryButtonClass = isContent
-              ? "inline-flex items-center justify-center rounded-full border border-[#e6dccb] bg-white px-8 py-3 text-sm font-semibold text-[#1f1a17] transition hover:border-[#c19a4a] hover:text-[#c19a4a]"
-              : "inline-flex items-center justify-center rounded-full border border-white/40 px-6 py-2.5 text-sm font-semibold text-white/80 transition hover:border-white/70 hover:text-white";
-
-            return (
-              <article
-                key={`${slide.title}-${index}`}
-                className={`absolute inset-0 flex flex-col justify-center transition-all duration-700 ease-in-out ${
-                  isActive
-                    ? "pointer-events-auto translate-y-0 opacity-100"
-                    : "pointer-events-none translate-y-8 opacity-0"
-                }`}
-                aria-hidden={!isActive}
-              >
-                <div className="absolute inset-0">
-                  {slide.type === "video" ? (
-                    <video
-                      className="h-full w-full object-cover"
-                      src={slide.src}
-                      poster={slide.poster}
-                      muted
-                      loop
-                      playsInline
-                      autoPlay
-                      preload="auto"
-                    />
-                  ) : null}
-                  {slide.type === "image" ? (
-                    <Image
-                      src={slide.src}
-                      alt={slide.title}
-                      fill
-                      className="object-cover"
-                      priority={index === 0}
-                      sizes="100vw"
-                    />
-                  ) : null}
-                  {slide.type === "content" ? (
-                    <div className="h-full w-full bg-gradient-to-br from-[#fff9f0] via-[#f4e7d2] to-[#fdf4e6]" />
-                  ) : (
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                  )}
-                  {slide.type === "content" ? (
-                    <div className="pointer-events-none absolute right-[-14%] top-[18%] h-72 w-72 rounded-full bg-[#f4e3c4] blur-3xl" />
-                  ) : null}
-                </div>
-
-                <div
-                  className={`relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-center gap-5 px-6 sm:px-12 lg:px-24 ${
-                    isContent
-                      ? "text-[#1f1a17]"
-                      : "text-white"
-                  }`}
-                >
-                  <span className={eyebrowClass}>{slide.eyebrow}</span>
-                  <h1
-                    className={`font-display text-[30px] leading-tight sm:text-[36px] lg:text-[46px] ${
-                      isContent ? "max-w-4xl" : "max-w-3xl"
-                    }`}
-                  >
-                    {slide.title}
-                  </h1>
-                  <p className={descriptionClass}>{slide.description}</p>
-                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                    {slide.cta ? (
-                      <Link
-                        href={slide.cta.href}
-                        target={slide.cta.external ? "_blank" : undefined}
-                        rel={slide.cta.external ? "noreferrer" : undefined}
-                        className={primaryButtonClass}
-                      >
-                        {slide.cta.label}
-                        <span className="ml-2 text-base" aria-hidden="true">
-                          →
-                        </span>
-                      </Link>
-                    ) : null}
-                    {slide.secondaryCta ? (
-                      <Link
-                        href={slide.secondaryCta.href}
-                        target={slide.secondaryCta.external ? "_blank" : undefined}
-                        rel={slide.secondaryCta.external ? "noreferrer" : undefined}
-                        className={secondaryButtonClass}
-                      >
-                        {slide.secondaryCta.label}
-                      </Link>
-                    ) : null}
-                  </div>
-                  {slide.stats ? (
-        <div className="mt-10 flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory sm:grid sm:max-w-4xl sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:pb-0"
-                         role="list"
-                    >
-                      {slide.stats.map((stat) => (
-                        <div
-                          key={stat.label}
-                          className="min-w-[180px] snap-start rounded-3xl border border-[#efe3d1] bg-white/85 p-5 shadow-[0_12px_30px_rgba(31,26,23,0.08)] backdrop-blur sm:min-w-0 sm:p-6"
-                          role="listitem"
-                        >
-                          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-[#b59c7a]">{stat.label}</p>
-                          <p className="mt-2 text-xl font-semibold text-[#1f1a17] sm:mt-3 sm:text-2xl">{stat.value}</p>
-                        </div>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              </article>
-            );
-          })}
-
-          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 px-6 pb-8 sm:flex-row sm:justify-between sm:opacity-0 sm:transition-opacity sm:duration-300 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
-            <div className="flex items-center gap-3">
-              <button type="button" onClick={handlePrevious} className={controlButtonClass} aria-label="Previous slide">
-                ‹
-              </button>
-              <button type="button" onClick={handleNext} className={controlButtonClass} aria-label="Next slide">
-                ›
-              </button>
-            </div>
-            <div className="flex items-center gap-3">
-              {slides.map((_, index) => {
-                const isActive = index === activeSlide;
+          <AnimatePresence initial={false} custom={direction} mode="popLayout">
+            <motion.article
+              key={activeSlide}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={springTransition}
+              className="absolute inset-0 pt-24 sm:pt-20"
+            >
+              {(() => {
+                const slide = slides[activeSlide];
+                const isContent = slide.type === "content";
+                
                 return (
-                  <button
-                    key={`hero-indicator-${index}`}
-                    type="button"
-                    onClick={() => goToSlide(index)}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      isActive ? `w-10 ${indicatorActiveClass}` : `w-3 ${indicatorInactiveClass}`
-                    }`}
-                    aria-label={`Go to slide ${index + 1} of ${slideCount}`}
-                    aria-current={isActive ? "true" : undefined}
-                  />
+                  <>
+                    <div className="absolute inset-0">
+                      {slide.type === "video" ? (
+                        <video
+                          className="h-full w-full object-cover"
+                          src={slide.src}
+                          poster={slide.poster}
+                          muted
+                          loop
+                          playsInline
+                          autoPlay
+                          preload="auto"
+                        />
+                      ) : null}
+                      {slide.type === "image" ? (
+                        <Image
+                          src={slide.src}
+                          alt={slide.title}
+                          fill
+                          className="object-cover"
+                          priority={activeSlide === 0}
+                          sizes="100vw"
+                        />
+                      ) : null}
+                      {slide.type === "content" ? (
+                        <>
+                          <div className="h-full w-full bg-gradient-to-br from-[#fdf9f3] via-[#f8f2e8] to-[#f5efe3]" />
+                          <motion.div 
+                            className="pointer-events-none absolute right-[-10%] top-[10%] h-96 w-96 rounded-full bg-gradient-to-br from-[#c19a4a]/20 to-[#d4af65]/10 blur-3xl"
+                            animate={{
+                              scale: [1, 1.2, 1],
+                              x: [0, 50, 0],
+                              y: [0, 30, 0],
+                            }}
+                            transition={{
+                              duration: 4,
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                            }}
+                          />
+                          <motion.div 
+                            className="pointer-events-none absolute left-[-5%] top-[40%] h-80 w-80 rounded-full bg-gradient-to-br from-[#f5e6cf]/30 to-[#c19a4a]/15 blur-3xl"
+                            animate={{
+                              scale: [1, 1.3, 1],
+                              x: [0, -40, 0],
+                              y: [0, 50, 0],
+                            }}
+                            transition={{
+                              duration: 5,
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                              delay: 1,
+                            }}
+                          />
+                          <motion.div 
+                            className="pointer-events-none absolute right-[15%] bottom-[15%] h-72 w-72 rounded-full bg-gradient-to-br from-[#d4af65]/20 to-[#c19a4a]/10 blur-3xl"
+                            animate={{
+                              scale: [1, 1.1, 1],
+                              x: [0, 30, 0],
+                              y: [0, -40, 0],
+                            }}
+                            transition={{
+                              duration: 6,
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                              delay: 2,
+                            }}
+                          />
+                        </>
+                      ) : (
+                        <div className="absolute inset-0 bg-black/40" />
+                      )}
+                    </div>
+
+                    {/* Conditional Layout based on slide index */}
+                    {activeSlide === 0 ? (
+                      // First slide - Split layout (text left, boxes right)
+                      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-16 sm:pt-20 lg:pt-24 pb-8 sm:pb-16 lg:pb-20">
+                        <div className="grid gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+                          {/* Left side - Text content */}
+                          <motion.div
+                            initial={{ opacity: 0, x: -50 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ ...springTransition, delay: 0.2 }}
+                            className="text-center lg:text-left"
+                          >
+                            <motion.span 
+                              initial={{ opacity: 0, y: -20 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ ...springTransition, delay: 0.3 }}
+                              className={`inline-block text-sm font-semibold uppercase tracking-wider ${isContent ? "text-[#c19a4a]" : "text-white/80"}`}
+                            >
+                              {slide.eyebrow}
+                            </motion.span>
+                            
+                            <motion.h1 
+                              initial={{ opacity: 0, y: 30 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ ...springTransition, delay: 0.4 }}
+                              className={`mt-4 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl ${isContent ? "text-[#1f1a17]" : "text-white"}`}
+                            >
+                              {slide.title}
+                            </motion.h1>
+                            
+                            <motion.p 
+                              initial={{ opacity: 0, y: 20 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ ...springTransition, delay: 0.5 }}
+                              className={`mt-5 text-base leading-relaxed ${isContent ? "text-[#5f574f]" : "text-white/90"}`}
+                            >
+                              {slide.description}
+                            </motion.p>
+
+                            <motion.div 
+                              initial={{ opacity: 0, y: 20 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ ...springTransition, delay: 0.6 }}
+                              className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start"
+                            >
+                              {slide.cta ? (
+                                <Link
+                                  href={slide.cta.href}
+                                  target={slide.cta.external ? "_blank" : undefined}
+                                  rel={slide.cta.external ? "noreferrer" : undefined}
+                                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#c19a4a] px-8 py-4 text-base font-bold text-white shadow-xl transition hover:bg-[#a8874a] hover:scale-105 hover:shadow-2xl"
+                                >
+                                  {slide.cta.label}
+                                  <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                                    →
+                                  </span>
+                                </Link>
+                              ) : null}
+                              {slide.secondaryCta ? (
+                                <Link
+                                  href={slide.secondaryCta.href}
+                                  target={slide.secondaryCta.external ? "_blank" : undefined}
+                                  rel={slide.secondaryCta.external ? "noreferrer" : undefined}
+                                  className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#c19a4a] bg-white/80 backdrop-blur px-8 py-4 text-base font-bold text-[#c19a4a] transition hover:bg-[#c19a4a] hover:text-white hover:scale-105"
+                                >
+                                  {slide.secondaryCta.label}
+                                </Link>
+                              ) : null}
+                            </motion.div>
+                          </motion.div>
+
+                          {/* Right side - Offer boxes */}
+                          {slide.stats ? (
+                            <motion.div 
+                              initial={{ opacity: 0, x: 50 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ ...springTransition, delay: 0.3 }}
+                              className="grid grid-cols-2 gap-4 sm:gap-6"
+                            >
+                              {slide.stats.map((stat, idx) => {
+                                const icons = ["🎁", "🎉", "💎", "✨"];
+                                return (
+                                  <motion.div
+                                    key={stat.label}
+                                    initial={{ opacity: 0, scale: 0.8, y: 30 }}
+                                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                                    transition={{ 
+                                      ...springTransition, 
+                                      delay: 0.5 + idx * 0.1 
+                                    }}
+                                    whileHover={{ 
+                                      scale: 1.05,
+                                      rotate: [0, -2, 2, 0],
+                                      transition: { duration: 0.3 }
+                                    }}
+                                    className="group relative overflow-hidden rounded-3xl border-2 border-[#e8d9c0] bg-gradient-to-br from-white via-white to-[#fdfbf7] p-4 sm:p-5 shadow-xl transition-all hover:shadow-2xl hover:border-[#c19a4a]"
+                                  >
+                                    <motion.div 
+                                      className="absolute top-0 right-0 -mt-4 -mr-4 h-24 w-24 rounded-full bg-[#c19a4a]/10 blur-2xl"
+                                      whileHover={{ scale: 1.5, opacity: 0.2 }}
+                                    />
+                                    <div className="relative">
+                                      <motion.div 
+                                        className="mb-3 flex items-center justify-center"
+                                        whileHover={{ 
+                                          scale: 1.2,
+                                          rotate: [0, -10, 10, 0],
+                                        }}
+                                        transition={{ duration: 0.5 }}
+                                      >
+                                        <span className="text-4xl sm:text-5xl drop-shadow-lg">{icons[idx]}</span>
+                                      </motion.div>
+                                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#c19a4a]">
+                                        {stat.label}
+                                      </p>
+                                      <p className="mt-2 text-xl font-black text-[#1f1a17] sm:text-2xl">
+                                        {stat.value}
+                                      </p>
+                                    </div>
+                                  </motion.div>
+                                );
+                              })}
+                            </motion.div>
+                          ) : null}
+                        </div>
+                      </div>
+                    ) : (
+                      // Second slide - Centered layout (old style)
+                      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-16 sm:pt-20 lg:pt-24 pb-8 sm:pb-12 lg:pb-16 text-center">
+                        <motion.span 
+                          initial={{ opacity: 0, y: -20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ ...springTransition, delay: 0.2 }}
+                          className={`text-xs font-medium uppercase tracking-wider ${isContent ? "text-[#c19a4a]" : "text-white/80"}`}
+                        >
+                          {slide.eyebrow}
+                        </motion.span>
+                        
+                        <motion.h1 
+                          initial={{ opacity: 0, y: 30 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ ...springTransition, delay: 0.3 }}
+                          className={`mt-3 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl ${isContent ? "text-[#1f1a17]" : "text-white"}`}
+                        >
+                          {slide.title}
+                        </motion.h1>
+                        
+                        <motion.p 
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ ...springTransition, delay: 0.4 }}
+                          className={`mx-auto mt-4 max-w-2xl text-sm sm:text-base ${isContent ? "text-[#5f574f]" : "text-white/90"}`}
+                        >
+                          {slide.description}
+                        </motion.p>
+
+                        {slide.stats ? (
+                          <motion.div 
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ ...springTransition, delay: 0.5 }}
+                            className="mt-6 sm:mt-8 grid grid-cols-2 gap-3 px-4 sm:gap-4 sm:px-0 lg:grid-cols-4"
+                          >
+                            {slide.stats.map((stat, idx) => {
+                              const icons = ["🎁", "🎉", "💎", "✨"];
+                              return (
+                                <motion.div
+                                  key={stat.label}
+                                  initial={{ opacity: 0, scale: 0.8, y: 30 }}
+                                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                                  transition={{ 
+                                    ...springTransition, 
+                                    delay: 0.6 + idx * 0.1 
+                                  }}
+                                  whileHover={{ 
+                                    scale: 1.05,
+                                    rotate: [0, -2, 2, 0],
+                                    transition: { duration: 0.3 }
+                                  }}
+                                  className="group relative overflow-hidden rounded-2xl border-2 border-[#e8d9c0] bg-gradient-to-br from-white to-[#fdfbf7] px-4 py-5 sm:px-5 sm:py-6 shadow-lg transition-all hover:shadow-2xl hover:border-[#c19a4a] hover:from-[#fdfbf7] hover:to-white"
+                                >
+                                  <div className="absolute top-0 right-0 -mt-4 -mr-4 h-24 w-24 rounded-full bg-[#c19a4a]/5 blur-2xl transition-all group-hover:bg-[#c19a4a]/10" />
+                                  <div className="relative">
+                                    <motion.div 
+                                      className="mb-3 flex items-center justify-center"
+                                      whileHover={{ 
+                                        scale: 1.2,
+                                        rotate: [0, -10, 10, 0],
+                                      }}
+                                      transition={{ duration: 0.5 }}
+                                    >
+                                      <span className="text-3xl sm:text-4xl filter drop-shadow-lg">{icons[idx]}</span>
+                                    </motion.div>
+                                    <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#c19a4a] transition-colors group-hover:text-[#a8874a]">
+                                      {stat.label}
+                                    </p>
+                                    <p className="mt-2 text-xl font-extrabold text-[#1f1a17] sm:text-2xl">
+                                      {stat.value}
+                                    </p>
+                                  </div>
+                                </motion.div>
+                              );
+                            })}
+                          </motion.div>
+                        ) : null}
+
+                        <motion.div 
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ ...springTransition, delay: 0.8 }}
+                          className="mt-6 sm:mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center"
+                        >
+                          {slide.cta ? (
+                            <Link
+                              href={slide.cta.href}
+                              target={slide.cta.external ? "_blank" : undefined}
+                              rel={slide.cta.external ? "noreferrer" : undefined}
+                              className="inline-flex items-center justify-center rounded-lg px-8 py-3 text-sm font-semibold transition bg-[#c19a4a] text-white hover:bg-[#a8874a]"
+                            >
+                              {slide.cta.label}
+                              <span className="ml-2" aria-hidden="true">
+                                →
+                              </span>
+                            </Link>
+                          ) : null}
+                          {slide.secondaryCta ? (
+                            <Link
+                              href={slide.secondaryCta.href}
+                              target={slide.secondaryCta.external ? "_blank" : undefined}
+                              rel={slide.secondaryCta.external ? "noreferrer" : undefined}
+                              className="inline-flex items-center justify-center rounded-lg border px-8 py-3 text-sm font-semibold transition border-[#e8d9c0] text-[#1f1a17] hover:bg-[#f9f5f0]"
+                            >
+                              {slide.secondaryCta.label}
+                            </Link>
+                          ) : null}
+                        </motion.div>
+                      </div>
+                    )}
+                  </>
                 );
-              })}
-            </div>
-          </div>
+              })()}
+            </motion.article>
+          </AnimatePresence>
+
+          {slideCount > 1 ? (
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8 }}
+              className="absolute inset-x-0 bottom-12 z-20 flex items-center justify-center gap-3 px-6"
+            >
+              {slides.map((_, index) => {
+                  const isActive = index === activeSlide;
+                  return (
+                    <motion.button
+                      key={`hero-indicator-${index}`}
+                      type="button"
+                      onClick={() => goToSlide(index)}
+                      className={`h-2 rounded-full transition-all ${
+                        isActive ? 'w-12 bg-[#c19a4a]' : 'w-2 bg-[#c19a4a]/30'
+                      }`}
+                      aria-label={`Go to slide ${index + 1} of ${slideCount}`}
+                      aria-current={isActive ? "true" : undefined}
+                      whileHover={{ scale: 1.2 }}
+                      whileTap={{ scale: 0.9 }}
+                    />
+                  );
+                })}
+            </motion.div>
+          ) : null}
         </div>
       </div>
     </section>

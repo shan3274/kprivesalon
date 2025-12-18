@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { homepageContent, type HomepageOffer } from "@/data/homepageContent";
 
@@ -11,12 +10,14 @@ export function OffersSection({ offer = homepageContent.offers }: OffersSectionP
     <section id="offers" className="scroll-mt-32 px-6 pb-24 sm:px-12 sm:scroll-mt-36 lg:px-24 lg:scroll-mt-40">
       <div className="grid gap-8 lg:grid-cols-[1.2fr,0.8fr] lg:items-stretch">
         <div className="group relative overflow-hidden rounded-3xl shadow-[0_28px_70px_rgba(31,26,23,0.18)] ring-1 ring-[#f5dfbf]/70">
-          <Image
-            src={offer.image}
-            alt={offer.heading}
-            fill
-            className="object-cover"
-            sizes="(min-width: 1024px) 600px, (min-width: 640px) 60vw, 100vw"
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            src="/video/seasonal-bg.mp4"
+            muted
+            loop
+            playsInline
+            autoPlay
+            preload="metadata"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-black/65 via-black/45 to-black/70 transition duration-500 group-hover:via-black/40 group-hover:to-black/60" />
 
@@ -30,9 +31,7 @@ export function OffersSection({ offer = homepageContent.offers }: OffersSectionP
               </p>
             </div>
             <Link
-              href="https://kprivesalon.com/offers/"
-              target="_blank"
-              rel="noreferrer"
+              href="/offers"
               className="inline-flex w-fit items-center justify-center rounded-full bg-white/15 px-6 py-3 text-sm font-semibold text-[#f7dba0] transition hover:bg-white/25 hover:text-white"
             >
               View Current Offers
@@ -47,9 +46,7 @@ export function OffersSection({ offer = homepageContent.offers }: OffersSectionP
             offers across hair, skin, nails, and bridal suites.
           </p>
           <Link
-            href="https://kprivesalon.com/contact-us/"
-            target="_blank"
-            rel="noreferrer"
+            href="/contact"
             className="inline-flex w-fit items-center justify-center rounded-full border border-[#c19a4a]/40 bg-white px-5 py-3 text-sm font-semibold text-[#c19a4a] transition hover:bg-[#f7e8cf]"
           >
             Talk To Concierge

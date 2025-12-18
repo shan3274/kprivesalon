@@ -56,9 +56,50 @@ export function Header({ navLinks }: HeaderProps) {
 
   const route = useRouter();
 
+  const branches = [
+    { name: "Gamdevi", phone: "9136126644" },
+    { name: "Pedder Road", phone: "9524088088" },
+    { name: "PDP Garden", phone: "7700005662" },
+    { name: "Petit Hall", phone: "9090030358" },
+    { name: "Agripada", phone: "7030301064" },
+  ];
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto w-full max-w-7xl px-6 pt-8 pb-4 sm:px-10 sm:pt-10 lg:px-24">
+      {/* Top contact bar */}
+      <div className="bg-gradient-to-r from-[#c19a4a] to-[#d4af65] text-white">
+        <div className="mx-auto max-w-7xl px-4 py-2">
+          <div className="hidden items-center justify-center gap-6 text-xs lg:flex">
+            {branches.map((branch, idx) => (
+              <a
+                key={branch.name}
+                href={`tel:+91${branch.phone}`}
+                className="flex items-center gap-1.5 transition hover:text-[#fdf9f3]"
+              >
+                <span className="font-semibold">{branch.name}</span>
+                <span className="text-white/80">-</span>
+                <span>{branch.phone}</span>
+              </a>
+            ))}
+          </div>
+          {/* Mobile scrolling marquee */}
+          <div className="overflow-hidden lg:hidden">
+            <div className="animate-marquee whitespace-nowrap text-xs">
+              {branches.map((branch) => (
+                <span key={branch.name} className="inline-block px-4">
+                  <a href={`tel:+91${branch.phone}`} className="font-semibold">
+                    {branch.name}
+                  </a>
+                  {" - "}
+                  {branch.phone}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto w-full max-w-7xl px-6 pt-8 pb-4 sm:px-10 sm:pt-8 lg:px-24">
         <div className="flex items-center justify-between rounded-full border border-[#e6dccb] bg-white/80 px-6 py-4 shadow-[0_18px_40px_rgba(31,26,23,0.08)] backdrop-blur">
           <div className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c19a4a] cursor-pointer" onClick={()=>route.push("/")}>K Privé Salon</div>
           <nav className="hidden items-center gap-5 text-xs md:flex">

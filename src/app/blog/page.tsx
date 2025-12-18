@@ -53,7 +53,7 @@ const featuredPosts: FeaturedPost[] = [
     readTime: "7 min read",
     cover:
       "https://images.pexels.com/photos/3993308/pexels-photo-3993308.jpeg?auto=compress&cs=tinysrgb&w=1600&dpr=1",
-    href: "https://kprivesalon.com/blog/designing-a-couture-bridal-itinerary/",
+    href: "/blog",
   },
   {
     title: "Glow Lab Rituals For Glass Skin",
@@ -64,7 +64,7 @@ const featuredPosts: FeaturedPost[] = [
     readTime: "5 min read",
     cover:
       "https://images.pexels.com/photos/2799605/pexels-photo-2799605.jpeg?auto=compress&cs=tinysrgb&w=1600&dpr=1",
-    href: "https://kprivesalon.com/blog/glow-lab-rituals-for-glass-skin/",
+    href: "/blog",
   },
   {
     title: "Keratin Couture + Colour Command",
@@ -75,26 +75,26 @@ const featuredPosts: FeaturedPost[] = [
     readTime: "6 min read",
     cover:
       "https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=1600&dpr=1",
-    href: "https://kprivesalon.com/blog/keratin-couture-colour-command/",
+    href: "/blog",
   },
 ];
 
 const ritualGuides = [
   {
     title: "How To Prepare For A Glow Lab Facial",
-    href: "https://kprivesalon.com/how-to-prepare-for-a-facial/",
+    href: "/blog",
   },
   {
     title: "Bridal Trial Day Checklist",
-    href: "https://kprivesalon.com/bridal-trial-day-checklist/",
+    href: "/blog",
   },
   {
     title: "Hair Spa Or Keratin?",
-    href: "https://kprivesalon.com/hair-spa-vs-keratin-treatment/",
+    href: "/blog",
   },
   {
     title: "Curating Your Bridal Skincare Timeline",
-    href: "https://kprivesalon.com/bridal-skincare-timeline/",
+    href: "/blog",
   },
 ];
 
@@ -144,9 +144,7 @@ export default function BlogPage() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  href="https://kprivesalon.com/blog/"
-                  target="_blank"
-                  rel="noreferrer"
+                  href="/blog"
                   className="inline-flex items-center justify-center rounded-full border border-[#c19a4a]/40 bg-[#c19a4a] px-6 py-2.5 text-sm font-semibold text-white transition hover:border-[#c19a4a] hover:bg-[#d7b56a]"
                 >
                   Visit Full Blog ↗
@@ -171,12 +169,10 @@ export default function BlogPage() {
                   <Link
                     key={guide.title}
                     href={guide.href}
-                    target="_blank"
-                    rel="noreferrer"
                     className="flex items-center justify-between rounded-2xl border border-[#f1e4cf] bg-white/90 px-5 py-3 text-sm text-[#1f1a17] transition hover:border-[#c19a4a]"
                   >
                     <span className="font-medium">{guide.title}</span>
-                    <span className="text-[#5f574f]">↗</span>
+                    <span className="text-[#5f574f]">→</span>
                   </Link>
                 ))}
               </div>
@@ -192,9 +188,7 @@ export default function BlogPage() {
                 <h2 className="font-display text-3xl text-[#1f1a17] sm:text-4xl">Latest couture insights</h2>
               </div>
               <Link
-                href="https://kprivesalon.com/blog/"
-                target="_blank"
-                rel="noreferrer"
+                href="/blog"
                 className="inline-flex items-center justify-center rounded-full border border-[#e6dccb] px-6 py-3 text-sm font-semibold text-[#5f574f] transition hover:border-[#c19a4a] hover:text-[#c19a4a]"
               >
                 Read More Articles ↗
@@ -264,9 +258,7 @@ export default function BlogPage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">{category.label}</p>
                   <p className="mt-3">{category.description}</p>
                   <Link
-                    href="https://kprivesalon.com/blog/"
-                    target="_blank"
-                    rel="noreferrer"
+                    href="/blog"
                     className="mt-5 inline-flex items-center text-sm font-semibold text-[#c19a4a] transition hover:text-[#a98140]"
                   >
                     View Stories<span className="ml-2 text-base">→</span>

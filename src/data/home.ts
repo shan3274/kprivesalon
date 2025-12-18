@@ -37,7 +37,7 @@ export type HeroImageSlide = HeroSlideBase & {
 
 export type HeroSlide = HeroContentSlide | HeroVideoSlide | HeroImageSlide;
 
-export const HERO_AUTOPLAY_DELAY = 7000;
+export const HERO_AUTOPLAY_DELAY = 5000;
 
 export const navLinks: NavLink[] = [
   { label: "Products", href: "/products" },
@@ -55,81 +55,85 @@ export const heroSlides: HeroSlide[] = [
   {
     type: "content",
     background: "light",
-    eyebrow: "Privé Squad Indulgence",
-    title: "Pamper your crew with couture rituals and tiered savings.",
+    eyebrow: "Limited Time Offer — Valid Only at Agripada Store",
+    title: "Glow Up Bumper Deals",
     description:
-      "Arrive as a duo, trio, or full bridal brigade—our concierge amplifies every visit with private suites, glow lab rituals, and editorial finishing. Larger groups unlock richer privileges across Mumbai's most luxurious salons.",
+      "Exclusive day-wise discounts, special membership offers, and first-time client benefits. Transform your salon experience with unbeatable savings — only at our Agripada location.",
     cta: {
-      label: "Book The Squad Experience",
+      label: "Book Your Appointment",
       href: "/book-a-visit",
     },
     secondaryCta: {
-      label: "Call The Concierge",
+      label: "Call Agripada Store",
       href: "tel:+919136126644",
     },
     stats: [
-      { label: "Come as 2", value: "Save 20%" },
-      { label: "Come as 3", value: "Save 30%" },
-      { label: "Bring 4+", value: "Save 40%" },
+      { label: "Monday", value: "Flat 30% Off" },
+      { label: "Tuesday", value: "Flat 30% Off" },
+      { label: "Membership", value: "Flat 50% Off" },
+      { label: "New Clients", value: "Flat 20% Off" },
     ],
   },
   {
-    type: "video",
-    src: "https://www.pexels.com/download/video/3997198/",
-    poster:
-      "https://images.pexels.com/photos/973403/pexels-photo-973403.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1280&dpr=1",
-    eyebrow: "Signature Glow Lab",
-    title: "Immersive scalp-to-skin luminosity ritual",
+    type: "content",
+    background: "light",
+    eyebrow: "Bundle & Save — Valid Only at Agripada Store",
+    title: "Services Bundle Offers",
     description:
-      "Indulge in a sensorial cleansing, oxygenation, and lymphatic massage sequence that awakens a runway glow in under 75 minutes.",
+      "The more services you choose, the higher discount you receive. Plus, all new clients get an exclusive 20% off on their first visit.",
     cta: {
-      label: "Book Glow Ritual",
-      href: "https://kprivesalon.com/skin-care-services/",
-      external: true,
+      label: "Book Your Appointment",
+      href: "/book-a-visit",
     },
-  },
-  {
-    type: "video",
-    src: "https://www.pexels.com/download/video/3997026/",
-    poster:
-      "https://images.pexels.com/photos/1654834/pexels-photo-1654834.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1280&dpr=1",
-    eyebrow: "Keratin + Colour Command",
-    title: "High-gloss keratin smoothing with couture toning",
-    description:
-      "Protect integrity with bond-building therapy followed by glass-like finishing, tailored by our creative colour directors.",
-    cta: {
-      label: "Design Your Look",
-      href: "https://kprivesalon.com/hair-care/",
-      external: true,
+    secondaryCta: {
+      label: "Call Agripada Store",
+      href: "tel:+919136126644",
     },
-  },
-  {
-    type: "image",
-    src: "https://images.pexels.com/photos/331989/pexels-photo-331989.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    eyebrow: "Bridal Atelier",
-    title: "Destination-ready bridal couture suites",
-    description:
-      "Dedicated bridal command collaboratives choreograph multi-day celebrations, from pre-wedding rituals to aisle-ready artistry.",
-    cta: {
-      label: "Explore Bridal Studio",
-      href: "https://kprivesalon.com/bridal-services/",
-      external: true,
-    },
-  },
-  {
-    type: "image",
-    src: "https://images.pexels.com/photos/1319462/pexels-photo-1319462.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    eyebrow: "Privé Membership",
-    title: "Indulgent nail artistry & concierge reservations",
-    description:
-      "Priority access to Japanese gel artistry, spa pedicures, and VIP booking windows curated just for our inner circle.",
-    cta: {
-      label: "View Membership Offers",
-      href: "https://kprivesalon.com/offers/",
-      external: true,
-    },
+    stats: [
+      { label: "3 Services", value: "Flat 20% Off" },
+      { label: "5 Services", value: "Flat 25% Off" },
+      { label: "7 Services", value: "Flat 30% Off" },
+      { label: "10 Services", value: "Flat 40% Off" },
+    ],
   },
 ];
+
+// Additional slides: GST Free Packages & Products Mix Basket
+heroSlides.push(
+  {
+    type: "content",
+    background: "light",
+    eyebrow: "GST Free Packages — Prepaid Value Offers",
+    title: "Pay Less, Get More — Prepaid Packages",
+    description:
+      "Prepaid value packages where you pay an advance amount and receive a higher bill value. GST benefit is passed on to you as extra value — the higher the payment, the greater the additional benefit.",
+    cta: { label: "Explore Packages", href: "/offers" },
+    secondaryCta: { label: "Contact Concierge", href: "tel:+919136126644" },
+    stats: [
+      { label: "Pay ₹10,000", value: "Bill Value ₹13,570 (₹3,570 extra)" },
+      { label: "Pay ₹25,000", value: "Bill Value ₹35,400 (₹10,400 extra)" },
+      { label: "Pay ₹50,000", value: "Bill Value ₹76,700 (₹26,700 extra)" },
+      { label: "Pay ₹75,000", value: "Bill Value ₹1,18,000 (₹43,000 extra)" },
+      { label: "Pay ₹1,00,000", value: "Bill Value ₹1,59,300 (₹59,300 extra)" },
+    ],
+  },
+
+  {
+    type: "content",
+    background: "light",
+    eyebrow: "Products Mix Basket — Tiered Discounts",
+    title: "Build Your Basket & Save More",
+    description:
+      "Choose a custom mix of products and receive escalating discounts as you add more items — the more products you buy, the higher the discount. Ideal for gifting or stocking up on salon favourites.",
+    cta: { label: "Shop Products", href: "/products" },
+    secondaryCta: { label: "View Offers", href: "/offers" },
+    stats: [
+      { label: "Buy 2 Products", value: "Get 10% OFF" },
+      { label: "Buy 3 Products", value: "Get 15% OFF" },
+      { label: "Buy 5 Products", value: "Get 20% OFF" },
+    ],
+  }
+);
 
 export type ServiceItem = {
   title: string;
@@ -146,7 +150,7 @@ export const services: ServiceItem[] = [
       "Couture haircuts, global colour artistry, keratin smoothing, and red carpet styling tailored by master stylists.",
     href: "/services/hair-couture",
     slug: "hair-couture",
-    externalHref: "https://kprivesalon.com/hair-care/",
+    externalHref: "/services/hair-care",
   },
   {
     title: "Skincare Rituals",
@@ -154,7 +158,7 @@ export const services: ServiceItem[] = [
       "Advanced facials, dermal therapies, and glow-enhancing treatments that fuse science with indulgence.",
     href: "/services/skincare-rituals",
     slug: "skincare-rituals",
-    externalHref: "https://kprivesalon.com/skin-care-services/",
+    externalHref: "/services/skin-care",
   },
   {
     title: "Nail Artistry",
@@ -162,7 +166,7 @@ export const services: ServiceItem[] = [
       "Editorial nail couture, Japanese gel art, and impeccable detailing for statement-ready hands and feet.",
     href: "/services/nail-artistry",
     slug: "nail-artistry",
-    externalHref: "https://kprivesalon.com/nail-art-south-bomaby/",
+    externalHref: "/services/nail-care",
   },
   {
     title: "Luxury Bridal Studio",
@@ -170,7 +174,7 @@ export const services: ServiceItem[] = [
       "Bespoke bridal looks, pre-bridal rituals, and concierge styling crafted for destination celebrations.",
     href: "/services/luxury-bridal-studio",
     slug: "luxury-bridal-studio",
-    externalHref: "https://kprivesalon.com/bridal-services/",
+    externalHref: "/services/bridal",
   },
   {
     title: "Texture & Repair",
@@ -178,7 +182,7 @@ export const services: ServiceItem[] = [
       "Signature keratin, bond rebuilding therapies, and scalp rejuvenation designed for lasting strength and shine.",
     href: "/services/texture-and-repair",
     slug: "texture-and-repair",
-    externalHref: "https://kprivesalon.com/hair-care/",
+    externalHref: "/services/hair-care",
   },
   {
     title: "Permanent Makeup",
@@ -186,7 +190,7 @@ export const services: ServiceItem[] = [
       "Precision microblading, lip blushing, and bespoke enhancements delivered by medical-grade specialists.",
     href: "/services/permanent-makeup",
     slug: "permanent-makeup",
-    externalHref: "https://kprivesalon.com/permanent-makeup-service-pmu/",
+    externalHref: "/services/pmu",
   },
 ];
 
@@ -889,19 +893,19 @@ export const signatureHighlights: SignatureHighlight[] = [
     description:
       "Newly launched PMU lab crafting hyper-realistic brows and plush lips with custom pigments and artistry.",
     tag: "New",
-    href: "https://kprivesalon.com/permanent-makeup-service-pmu/",
+    href: "/services/pmu",
   },
   {
     title: "Red Carpet Finishing",
     description:
       "Runway-approved blow-dries, event styling, and on-site glam squads available across South Mumbai.",
-    href: "https://kprivesalon.com/services/",
+    href: "/services",
   },
   {
     title: "Private Bridal Command",
     description:
       "Dedicated suites, travel-ready teams, and concierge scheduling for multi-day bridal experiences.",
-    href: "https://kprivesalon.com/bridal-services/",
+    href: "/services/bridal",
   },
 ];
 
@@ -918,49 +922,49 @@ export const reelHighlights: ReelHighlight[] = [
   {
     title: "Privé Bridal Reveal",
     description: "Cinematic unveiling of a couture bridal look with on-location glam squad choreography.",
-    href: "https://www.instagram.com/reel/DQYV0DLjFQd/",
-    videoSrc: "https://www.pexels.com/download/video/3997030/",
-    poster: "https://images.pexels.com/photos/3993308/pexels-photo-3993308.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1",
+    href: "https://www.instagram.com/p/DSJy4HTDKfl/",
+    videoSrc: "/video/reels/reel1.mp4",
+    poster: "/image/hero-slide/creative1.jpeg",
     accent: "from-[#f8e8d0] via-[#f1d4c8] to-[#d5b6ff]",
   },
   {
     title: "Glow Lab Glass Skin",
     description: "LED-infused facial ritual layering lymphatic massage with oxygenating serums for glassy radiance.",
-    href: "https://www.instagram.com/reel/DP8ZbzQj_aP/",
-    videoSrc: "https://www.pexels.com/download/video/3997800/",
-    poster: "https://images.pexels.com/photos/2799605/pexels-photo-2799605.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1",
+    href: "https://www.instagram.com/p/DSVMzq5COwV/",
+    videoSrc: "/video/reels/reel2.mp4",
+    poster: "/image/hero-slide/creative2.jpeg",
     accent: "from-[#ffe6d6] via-[#ffd0e1] to-[#c7e6ff]",
   },
   {
     title: "Keratin Couture Finish",
     description: "Precision contour cut followed by keratin glossing that moves effortlessly on the runway floor.",
-    href: "https://www.instagram.com/reel/DP5g9hIjPZO/",
-    videoSrc: "https://www.pexels.com/download/video/3997173/",
-    poster: "https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1",
+    href: "https://www.instagram.com/p/DR6RcfxDFDV/",
+    videoSrc: "/video/reels/reel3.mp4",
+    poster: "/image/hero-slide/creative1.jpeg",
     accent: "from-[#fdf4d8] via-[#f3d7c2] to-[#d4c1ff]",
   },
   {
     title: "Privé Nail Velvet",
     description: "Japanese gel artistry with chrome velvet overlays crafted for statement-ready hands.",
-    href: "https://www.instagram.com/reel/DP28ZyqDN_E/",
-    videoSrc: "https://www.pexels.com/download/video/3996971/",
-    poster: "https://images.pexels.com/photos/331989/pexels-photo-331989.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1",
+    href: "https://www.instagram.com/p/DRgdKjIDN1W/",
+    videoSrc: "/video/reels/reel4.mp4",
+    poster: "/image/hero-slide/creative2.jpeg",
     accent: "from-[#fff1e1] via-[#ffe2f1] to-[#d7e3ff]",
   },
   {
     title: "Destination Bridal Squad",
     description: "Multi-day bridal command squad choreographing aisle-to-after-party transformations.",
-    href: "https://www.instagram.com/reel/DPA2nXDDx5_/",
-    videoSrc: "https://www.pexels.com/download/video/3997183/",
-    poster: "https://images.pexels.com/photos/973403/pexels-photo-973403.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1",
+    href: "https://www.instagram.com/p/DRFACjajBa5/",
+    videoSrc: "/video/reels/reel5.mp4",
+    poster: "/image/hero-slide/creative1.jpeg",
     accent: "from-[#fbe8d8] via-[#fdded6] to-[#d2d5ff]",
   },
   {
     title: "Concierge Moments",
     description: "Inside look at our welcome rituals, aroma teas, and suite preparation minutes before guest arrival.",
-    href: "https://www.instagram.com/reel/DO-yNk5j1QU/",
-    videoSrc: "https://www.pexels.com/download/video/3997802/",
-    poster: "https://images.pexels.com/photos/1654834/pexels-photo-1654834.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1",
+    href: "https://www.instagram.com/p/DQLzlDljCAq/",
+    videoSrc: "/video/reels/reel6.mp4",
+    poster: "/image/hero-slide/creative2.jpeg",
     accent: "from-[#fff2de] via-[#fde1f2] to-[#cadfff]",
   },
 ];
@@ -1061,14 +1065,14 @@ export type QuickLink = {
 };
 
 export const quickLinks: QuickLink[] = [
-  { label: "About", href: "https://kprivesalon.com/about-us-2/" },
-  { label: "Services", href: "https://kprivesalon.com/services/" },
-  { label: "Offers", href: "https://kprivesalon.com/offers/" },
-  { label: "Gallery", href: "https://kprivesalon.com/gallery/" },
-  { label: "Rate Card", href: "https://kprivesalon.com/rate-card/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Offers", href: "/offers" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Rate Card", href: "/rate-card" },
   { label: "Our Branches", href: "/our-branches" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "https://kprivesalon.com/contact-us/" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export type SocialLink = {

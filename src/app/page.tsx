@@ -5,6 +5,7 @@ import { BookVisitModal } from "@/components/BookVisitModal";
 import { ReelMarquee } from "@/components/ReelMarquee";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { BranchesSection } from "@/components/sections/BranchesSection";
+import { BookingCTASection } from "@/components/sections/BookingCTASection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { HighlightsSection } from "@/components/sections/HighlightsSection";
 import { ProductListSection } from "@/components/sections/ProductListSection";
@@ -17,7 +18,7 @@ import {
   reelHighlights,
 } from "@/data/home";
 import { homepageContent } from "@/data/homepageContent";
-import { productShowcase } from "@/data/productsContent";
+// Product showcase handled inside ProductListSection (uses retail JSON)
 
 const bookingTimeSlots = [
   "10:00 AM – 12:00 PM",
@@ -48,7 +49,8 @@ export default function Home() {
 
       <main className="pt-0">
         <HeroCarousel slides={heroSlides} autoplayDelay={HERO_AUTOPLAY_DELAY} />
-        <ProductListSection products={productShowcase} />
+        <BookingCTASection />
+        <ProductListSection />
         <ReelMarquee reels={reelHighlights} />
         <AboutSection about={homepageContent.about} />
         <ServicesSection services={homepageContent.servicesCarousel} />

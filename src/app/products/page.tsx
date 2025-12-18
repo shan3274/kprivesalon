@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { navLinks, quickLinks } from "@/data/home";
+import Image from "next/image";
 import { products } from "@/data/productsContent";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Products | K Privé Salon – Couture Beauty Essentials",
@@ -47,7 +47,7 @@ export default function ProductsPage() {
           </div>
         </section>
 
-        {/* Products Grid */}
+        {/* Products Grid (uses retail CSV data) */}
         <section className="px-6 pb-28 sm:px-12 lg:px-24">
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
             {products.map((product) => (
@@ -61,19 +61,17 @@ export default function ProductsPage() {
                     src={product.image}
                     alt={product.title}
                     fill
-                    className="object-cover transition duration-500 group-hover:scale-105"
+                    className="object-contain p-6 transition duration-500 group-hover:scale-105"
                     sizes="(min-width: 1024px) 240px, (min-width: 768px) 33vw, 50vw"
                   />
                 </div>
                 <div className="flex flex-col items-center p-3 text-center">
-                  <h3 className="text-sm font-medium text-[#1f1a17] line-clamp-1">{product.title}</h3>
-                  <div className="mt-1 flex items-center gap-1">
-                    <span className="text-xs text-yellow-400">★★★★★</span>
-                    <span className="text-xs text-[#6f655c]">{product.rating}</span>
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-1.5">
+                  <h3 className="text-sm font-medium text-[#1f1a17] line-clamp-2">{product.title}</h3>
+                  <div className="mt-2">
                     <span className="text-sm font-semibold text-[#c19a4a]">{product.price}</span>
-                    <span className="text-xs text-[#999] line-through">{product.originalPrice}</span>
+                  </div>
+                  <div className="mt-1">
+                    <span className="text-xs text-[#6f655c]">{product.title}</span>
                   </div>
                 </div>
               </Link>
