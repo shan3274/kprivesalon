@@ -76,11 +76,11 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
     }),
   };
 
-  const springTransition = {
+  const springTransition = ({
     type: "tween" as const,
     duration: 0.5,
-    ease: [0.25, 0.1, 0.25, 1],
-  };
+    ease: "easeInOut",
+  } as unknown) as any;
 
   return (
     <section id="home" className="px-0 pb-10 sm:pb-20">
