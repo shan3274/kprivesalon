@@ -103,7 +103,6 @@ export function ReelMarquee({ reels }: ReelMarqueeProps) {
                     <video
                       className="h-full w-full scale-[1.08] transform object-cover transition duration-500 ease-out pointer-events-none group-hover:scale-[1.12]"
                       src={reel.videoSrc}
-                      poster={reel.poster}
                       muted
                       loop
                       playsInline
