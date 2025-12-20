@@ -243,7 +243,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                                   href={slide.cta.href}
                                   target={slide.cta.external ? "_blank" : undefined}
                                   rel={slide.cta.external ? "noreferrer" : undefined}
-                                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#c19a4a] px-6 py-3 text-sm font-bold text-white shadow-xl transition hover:bg-[#a8874a] hover:scale-105 hover:shadow-2xl sm:px-8 sm:py-4 sm:text-base">
+                                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#c19a4a] px-6 py-3 text-sm font-bold text-white shadow-xl transition hover:bg-[#a8874a] hover:scale-105 hover:shadow-2xl sm:px-8 sm:py-4 sm:text-base"
                                 >
                                   {slide.cta.label}
                                   <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
