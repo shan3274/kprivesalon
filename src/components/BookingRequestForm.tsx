@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 
 type BookingRequestFormProps = {
   locations: string[];
@@ -10,6 +11,8 @@ type BookingRequestFormProps = {
 
 export function BookingRequestForm({ locations, timeSlots, conciergePhone }: BookingRequestFormProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const phoneHref = `tel:${conciergePhone.replace(/[^+0-9]/g, "")}`;
   const occasionOptions = [
     "Bridal Celebration",
@@ -33,10 +36,37 @@ export function BookingRequestForm({ locations, timeSlots, conciergePhone }: Boo
 
       <form
         className="relative space-y-6"
-        onSubmit={(event) => {
+        onSubmit={async (event) => {
           event.preventDefault();
-          setIsSubmitted(true);
-          event.currentTarget.reset();
+          setIsSubmitting(true);
+          setError(null);
+
+          const form = event.currentTarget;
+          const formData = new FormData(form);
+          const supabase = createClient();
+
+          try {
+            const { error: submitError } = await supabase
+              .from('bookings')
+              .insert({
+                name: formData.get('name') as string,
+                phone: formData.get('phone') as string,
+                location: formData.get('location') as string,
+                preferred_time: formData.get('timeslot') as string,
+                message: `Occasion: ${formData.get('occasion') || 'Not specified'}\nNotes: ${formData.get('notes') || 'None'}`,
+                status: 'pending'
+              });
+
+            if (submitError) throw submitError;
+
+            setIsSubmitted(true);
+            form.reset();
+          } catch (err) {
+            console.error('Error submitting booking:', err);
+            setError('Failed to submit booking. Please try calling the concierge directly.');
+          } finally {
+            setIsSubmitting(false);
+          }
         }}
       >
         <div className="grid gap-5 sm:grid-cols-2">
@@ -157,11 +187,18 @@ export function BookingRequestForm({ locations, timeSlots, conciergePhone }: Boo
           </div>
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center rounded-full border border-[#c19a4a]/40 bg-[#c19a4a] px-6 py-3 text-sm font-semibold text-white transition hover:border-[#c19a4a] hover:bg-[#d7b56a] sm:w-auto"
+            disabled={isSubmitting}
+            className="inline-flex w-full items-center justify-center rounded-full border border-[#c19a4a]/40 bg-[#c19a4a] px-6 py-3 text-sm font-semibold text-white transition hover:border-[#c19a4a] hover:bg-[#d7b56a] disabled:opacity-50 disabled:cursor-not-allowed sm:w-auto"
           >
-            Submit Request
+            {isSubmitting ? 'Submitting...' : 'Submit Request'}
           </button>
         </div>
+
+        {error && (
+          <div className="rounded-2xl bg-red-50 border border-red-200 p-4 text-sm text-red-600">
+            {error}
+          </div>
+        )}
       </form>
 
       <div className="relative space-y-4 rounded-3xl border border-white/60 bg-white/65 p-6 text-sm text-[#5f574f] shadow-[0_18px_40px_rgba(31,26,23,0.12)]">
