@@ -86,7 +86,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
     <section id="home" className="px-0 pb-10 sm:pb-20">
       <div className="relative">
         <div
-          className="group relative min-h-[100svh] sm:min-h-[calc(100vh)] w-full overflow-hidden bg-[#fdf9f3]"
+          className="group relative min-h-[96svh] sm:min-h-[calc(98vh)] w-full overflow-hidden bg-[#fdf9f3]"
           role="region"
           aria-roledescription="carousel"
           aria-label="Featured experiences"
@@ -101,7 +101,18 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
               animate="center"
               exit="exit"
               transition={springTransition}
-              className="absolute inset-0 pt-24 sm:pt-20"
+              className="absolute inset-0 flex items-center justify-center"
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={1}
+              onDragEnd={(e, { offset, velocity }) => {
+                const swipe = Math.abs(offset.x) * velocity.x;
+                if (swipe < -10000) {
+                  handleNext();
+                } else if (swipe > 10000) {
+                  handlePrevious();
+                }
+              }}
             >
               {(() => {
                 const slide = slides[activeSlide];
@@ -185,7 +196,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                     {/* Conditional Layout based on slide index */}
                     {activeSlide === 0 ? (
                       // First slide - Split layout (text left, boxes right)
-                      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-16 sm:pt-20 lg:pt-24 pb-8 sm:pb-16 lg:pb-20">
+                      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-4 sm:py-8">
                         <div className="grid gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16 items-center">
                           {/* Left side - Text content */}
                           <motion.div
@@ -207,7 +218,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                               initial={{ opacity: 0, y: 30 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ ...springTransition, delay: 0.4 }}
-                              className={`mt-4 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl ${isContent ? "text-[#1f1a17]" : "text-white"}`}
+                              className={`mt-2 text-3xl font-extrabold leading-tight sm:text-5xl lg:text-6xl ${isContent ? "text-[#1f1a17]" : "text-white"}`}
                             >
                               {slide.title}
                             </motion.h1>
@@ -216,7 +227,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                               initial={{ opacity: 0, y: 20 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ ...springTransition, delay: 0.5 }}
-                              className={`mt-5 text-base leading-relaxed ${isContent ? "text-[#5f574f]" : "text-white/90"}`}
+                              className={`mt-3 text-sm leading-relaxed sm:text-base ${isContent ? "text-[#5f574f]" : "text-white/90"}`}
                             >
                               {slide.description}
                             </motion.p>
@@ -225,14 +236,14 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                               initial={{ opacity: 0, y: 20 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ ...springTransition, delay: 0.6 }}
-                              className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start"
+                              className="mt-4 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:gap-4 sm:justify-center lg:justify-start"
                             >
                               {slide.cta ? (
                                 <Link
                                   href={slide.cta.href}
                                   target={slide.cta.external ? "_blank" : undefined}
                                   rel={slide.cta.external ? "noreferrer" : undefined}
-                                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#c19a4a] px-8 py-4 text-base font-bold text-white shadow-xl transition hover:bg-[#a8874a] hover:scale-105 hover:shadow-2xl"
+                                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#c19a4a] px-6 py-3 text-sm font-bold text-white shadow-xl transition hover:bg-[#a8874a] hover:scale-105 hover:shadow-2xl sm:px-8 sm:py-4 sm:text-base">
                                 >
                                   {slide.cta.label}
                                   <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
@@ -277,7 +288,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                                       rotate: [0, -2, 2, 0],
                                       transition: { duration: 0.3 }
                                     }}
-                                    className="group relative overflow-hidden rounded-3xl border-2 border-[#e8d9c0] bg-gradient-to-br from-white via-white to-[#fdfbf7] p-4 sm:p-5 shadow-xl transition-all hover:shadow-2xl hover:border-[#c19a4a]"
+                                    className="group relative overflow-hidden rounded-2xl border-2 border-[#e8d9c0] bg-gradient-to-br from-white via-white to-[#fdfbf7] p-3 sm:p-5 shadow-xl transition-all hover:shadow-2xl hover:border-[#c19a4a]"
                                   >
                                     <motion.div 
                                       className="absolute top-0 right-0 -mt-4 -mr-4 h-24 w-24 rounded-full bg-[#c19a4a]/10 blur-2xl"
@@ -285,19 +296,19 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                                     />
                                     <div className="relative">
                                       <motion.div 
-                                        className="mb-3 flex items-center justify-center"
+                                        className="mb-2 flex items-center justify-center sm:mb-3"
                                         whileHover={{ 
                                           scale: 1.2,
                                           rotate: [0, -10, 10, 0],
                                         }}
                                         transition={{ duration: 0.5 }}
                                       >
-                                        <span className="text-4xl sm:text-5xl drop-shadow-lg">{icons[idx]}</span>
+                                        <span className="text-3xl sm:text-5xl drop-shadow-lg">{icons[idx]}</span>
                                       </motion.div>
-                                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#c19a4a]">
+                                      <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#c19a4a] sm:text-xs">
                                         {stat.label}
                                       </p>
-                                      <p className="mt-2 text-xl font-black text-[#1f1a17] sm:text-2xl">
+                                      <p className="mt-1 text-lg font-black text-[#1f1a17] sm:text-2xl sm:mt-2">
                                         {stat.value}
                                       </p>
                                     </div>
@@ -310,7 +321,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                       </div>
                     ) : (
                       // Second slide - Centered layout (old style)
-                      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-16 sm:pt-20 lg:pt-24 pb-8 sm:pb-12 lg:pb-16 text-center">
+                      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-4 sm:py-8 text-center">
                         <motion.span 
                           initial={{ opacity: 0, y: -20 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -324,7 +335,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                           initial={{ opacity: 0, y: 30 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ ...springTransition, delay: 0.3 }}
-                          className={`mt-3 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl ${isContent ? "text-[#1f1a17]" : "text-white"}`}
+                          className={`mt-2 text-2xl font-bold leading-tight sm:text-4xl lg:text-5xl ${isContent ? "text-[#1f1a17]" : "text-white"}`}
                         >
                           {slide.title}
                         </motion.h1>
@@ -333,7 +344,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ ...springTransition, delay: 0.4 }}
-                          className={`mx-auto mt-4 max-w-2xl text-sm sm:text-base ${isContent ? "text-[#5f574f]" : "text-white/90"}`}
+                          className={`mx-auto mt-3 max-w-2xl text-xs sm:text-base ${isContent ? "text-[#5f574f]" : "text-white/90"}`}
                         >
                           {slide.description}
                         </motion.p>
@@ -343,7 +354,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ ...springTransition, delay: 0.5 }}
-                            className="mt-6 sm:mt-8 grid grid-cols-2 gap-3 px-4 sm:gap-4 sm:px-0 lg:grid-cols-4"
+                            className="mt-4 sm:mt-8 grid grid-cols-2 gap-2 px-2 sm:gap-3 sm:px-0 md:grid-cols-4"
                           >
                             {slide.stats.map((stat, idx) => {
                               const icons = ["🎁", "🎉", "💎", "✨"];
@@ -361,24 +372,24 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
                                     rotate: [0, -2, 2, 0],
                                     transition: { duration: 0.3 }
                                   }}
-                                  className="group relative overflow-hidden rounded-2xl border-2 border-[#e8d9c0] bg-gradient-to-br from-white to-[#fdfbf7] px-4 py-5 sm:px-5 sm:py-6 shadow-lg transition-all hover:shadow-2xl hover:border-[#c19a4a] hover:from-[#fdfbf7] hover:to-white"
+                                  className="group relative overflow-hidden rounded-xl border-2 border-[#e8d9c0] bg-gradient-to-br from-white to-[#fdfbf7] px-2 py-3 sm:px-4 sm:py-4 shadow-lg transition-all hover:shadow-2xl hover:border-[#c19a4a] hover:from-[#fdfbf7] hover:to-white"
                                 >
-                                  <div className="absolute top-0 right-0 -mt-4 -mr-4 h-24 w-24 rounded-full bg-[#c19a4a]/5 blur-2xl transition-all group-hover:bg-[#c19a4a]/10" />
+                                  <div className="absolute top-0 right-0 -mt-4 -mr-4 h-20 w-20 rounded-full bg-[#c19a4a]/5 blur-2xl transition-all group-hover:bg-[#c19a4a]/10" />
                                   <div className="relative">
                                     <motion.div 
-                                      className="mb-3 flex items-center justify-center"
+                                      className="mb-1 flex items-center justify-center sm:mb-2"
                                       whileHover={{ 
                                         scale: 1.2,
                                         rotate: [0, -10, 10, 0],
                                       }}
                                       transition={{ duration: 0.5 }}
                                     >
-                                      <span className="text-3xl sm:text-4xl filter drop-shadow-lg">{icons[idx]}</span>
+                                      <span className="text-xl sm:text-3xl filter drop-shadow-lg">{icons[idx]}</span>
                                     </motion.div>
-                                    <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#c19a4a] transition-colors group-hover:text-[#a8874a]">
+                                    <p className="text-[9px] sm:text-xs font-bold uppercase tracking-wider text-[#c19a4a] transition-colors group-hover:text-[#a8874a]">
                                       {stat.label}
                                     </p>
-                                    <p className="mt-2 text-xl font-extrabold text-[#1f1a17] sm:text-2xl">
+                                    <p className="mt-1 text-base font-extrabold text-[#1f1a17] sm:mt-1.5 sm:text-xl">
                                       {stat.value}
                                     </p>
                                   </div>

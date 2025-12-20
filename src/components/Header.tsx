@@ -99,8 +99,8 @@ export function Header({ navLinks }: HeaderProps) {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-6 pt-8 pb-4 sm:px-10 sm:pt-8 lg:px-24">
-        <div className="flex items-center justify-between rounded-full border border-[#e6dccb] bg-white/80 px-6 py-4 shadow-[0_18px_40px_rgba(31,26,23,0.08)] backdrop-blur">
+      <div className="mx-auto w-full max-w-7xl px-6 pt-3 pb-3 sm:px-10 sm:pt-4 lg:px-24">
+        <div className="flex items-center justify-between rounded-full border border-[#e6dccb] bg-white/80 px-6 py-3 shadow-[0_18px_40px_rgba(31,26,23,0.08)] backdrop-blur">
           <div className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c19a4a] cursor-pointer" onClick={()=>route.push("/")}>K Privé Salon</div>
           <nav className="hidden items-center gap-5 text-xs md:flex">
             {navLinks.map((item) => {

@@ -26,6 +26,11 @@ export const metadata: Metadata = {
     "Keratin Treatment Mumbai",
     "Nail Art South Bombay",
   ],
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+  },
   openGraph: {
     type: "website",
     url: "https://kprivesalon.com",
