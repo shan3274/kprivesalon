@@ -38,10 +38,7 @@ function normalizeBranch(branch: BranchVariants): NormalizedBranch {
       reviewUrl: branch.reviewUrl,
       detailUrl: branch.detailPage,
       phone: branch.phone
-        ? {
-            display: branch.phone.display,
-            tel: branch.phone.tel,
-          }
+        ? { display: branch.phone.display, tel: branch.phone.tel }
         : undefined,
     };
   }
@@ -53,144 +50,168 @@ function normalizeBranch(branch: BranchVariants): NormalizedBranch {
     reviewUrl: branch.reviewUrl ?? branch.mapUrl ?? "/our-branches",
     detailUrl: "/our-branches",
     phone: branch.phone
-      ? {
-          display: branch.phone,
-          tel: sanitizeTel(branch.phone),
-        }
+      ? { display: branch.phone, tel: sanitizeTel(branch.phone) }
       : undefined,
   };
 }
 
 const branchMedia: Record<string, { src: string; accent: string }> = {
   Gamdevi: {
-    src: "https://images.pexels.com/photos/3993293/pexels-photo-3993293.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1",
-    accent: "#f7dba0",
+    src: "https://images.pexels.com/photos/3993293/pexels-photo-3993293.jpeg",
+    accent: "var(--gold)",
   },
   "Pedder Road": {
-    src: "https://images.pexels.com/photos/3993308/pexels-photo-3993308.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1",
-    accent: "#d8c3a0",
+    src: "https://images.pexels.com/photos/3993308/pexels-photo-3993308.jpeg",
+    accent: "var(--gold)",
   },
   "PDP Garden": {
-    src: "https://images.pexels.com/photos/2799605/pexels-photo-2799605.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1",
-    accent: "#f5e6cf",
+    src: "https://images.pexels.com/photos/2799605/pexels-photo-2799605.jpeg",
+    accent: "var(--gold)",
   },
   "Petit Hall": {
-    src: "https://images.pexels.com/photos/1319462/pexels-photo-1319462.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1",
-    accent: "#d9c9b0",
+    src: "https://images.pexels.com/photos/1319462/pexels-photo-1319462.jpeg",
+    accent: "var(--gold)",
   },
   Agripada: {
-    src: "https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1",
-    accent: "#f3dcb8",
+    src: "https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg",
+    accent: "var(--gold)",
   },
 };
 
 export function BranchesSection({ branches }: BranchesSectionProps) {
   return (
-    <section id="branches" className="scroll-mt-32 px-6 pb-24 sm:px-12 sm:scroll-mt-36 lg:px-24 lg:scroll-mt-40">
+    <section
+      id="branches"
+      className="
+        scroll-mt-32 px-6 pb-24
+        sm:px-12 sm:scroll-mt-36
+        lg:px-24 lg:scroll-mt-40
+        bg-[var(--bg)]
+      "
+    >
+      {/* Header */}
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">Our Branches</p>
-          <h2 className="font-display mt-4 text-4xl text-[#1f1a17] sm:text-5xl">Experience K Privé across South Mumbai.</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">
+            Our Branches
+          </p>
+          <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--ink)]">
+            Experience K Privé across South Mumbai.
+          </h2>
         </div>
-        <p className="max-w-xl text-sm leading-6 text-[#6f655c]">
-          Each destination is choreographed with private lounges, aroma therapy, and signature refreshments to transform every
-          appointment into a moment of calm.
+
+        <p className="max-w-xl text-sm leading-6 text-[var(--ink-soft)]">
+          Each destination is choreographed with private lounges, aroma therapy,
+          and signature refreshments to transform every appointment into a moment of calm.
         </p>
       </div>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-[1fr,1.1fr] lg:items-stretch">
-        <div className="relative overflow-hidden rounded-3xl shadow-[0_26px_64px_rgba(31,26,23,0.18)] ring-1 ring-[#f5dfbf]/70">
+      <div className="mt-14 grid gap-8 lg:grid-cols-[1fr,1.1fr] lg:items-stretch">
+        {/* Hero */}
+        <div
+          className="
+            relative overflow-hidden rounded-3xl
+            ring-1 ring-[var(--border)]
+            shadow-[0_22px_56px_rgba(0,0,0,0.25)]
+          "
+        >
           <Image
-            src="https://images.pexels.com/photos/973403/pexels-photo-973403.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1"
+            src="https://images.pexels.com/photos/973403/pexels-photo-973403.jpeg"
             alt="K Privé Salon luxury interiors"
             fill
             className="object-cover"
-            sizes="(min-width: 1024px) 520px, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 520px, 100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-black/55 via-black/35 to-black/65" />
-          <div className="relative z-10 flex h-full flex-col justify-between gap-10 p-10 text-white sm:p-14">
+
+          <div className="absolute inset-0 bg-gradient-to-br from-black/65 via-black/40 to-black/75" />
+
+          <div className="relative z-10 flex h-full flex-col justify-between gap-10 p-10 sm:p-14 text-white">
             <div className="space-y-4 max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/70">Signature Locations</p>
-              <h3 className="font-display text-3xl leading-snug sm:text-4xl">Six destinations curating couture beauty rituals.</h3>
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/70">
+                Signature Locations
+              </p>
+              <h3 className="font-display text-3xl sm:text-4xl">
+                Six destinations curating couture beauty rituals.
+              </h3>
               <p className="text-sm leading-6 text-white/75">
-                Private suites, discreet concierge arrivals, and travel-ready finishing rooms anchor each address. Explore the map to
-                find your closest K Privé experience.
+                Private suites, discreet concierge arrivals, and travel-ready finishing rooms anchor each address.
               </p>
             </div>
-            <span className="inline-flex w-fit items-center rounded-full bg-white/15 px-5 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-white/80">
-              South Mumbai | Est. 2018
+
+            <span className="inline-flex w-fit rounded-full bg-white/15 px-5 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-white/80">
+              South Mumbai · Est. 2018
             </span>
           </div>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        {/* Branch cards */}
+        <div className="grid gap-6 md:grid-cols-2">
           {branches.map((branchData) => {
             const branch = normalizeBranch(branchData);
-            const media = branchMedia[branch.name] ?? {
-              src: "https://images.pexels.com/photos/3993446/pexels-photo-3993446.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1",
-              accent: "#f1e4ce",
-            };
+            const media = branchMedia[branch.name];
 
             return (
               <div
                 key={branch.name}
-                className="group relative overflow-hidden rounded-3xl shadow-[0_18px_48px_rgba(31,26,23,0.16)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(31,26,23,0.2)]"
+                className="
+                  group relative overflow-hidden rounded-3xl
+                  ring-1 ring-[var(--border)]
+                  shadow-[0_16px_44px_rgba(0,0,0,0.22)]
+                  transition-all duration-300
+                  hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(0,0,0,0.32)]
+                "
               >
                 <Image
-                  src={media.src}
+                  src={media?.src ?? "https://images.pexels.com/photos/3993446/pexels-photo-3993446.jpeg"}
                   alt={branch.name}
                   fill
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                  sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/65 to-black/85" />
+
+                <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/65 to-black/85" />
 
                 <div className="relative z-10 flex h-full flex-col justify-between p-7 text-white">
                   <div className="space-y-3">
-                    <span
-                      className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em]"
-                      style={{
-                        backgroundColor: "rgba(0,0,0,0.35)",
-                        border: `1px solid ${media.accent}`,
-                      }}
-                    >
+                    <span className="inline-flex rounded-full border border-[var(--gold)]/40 bg-black/40 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em]">
                       {branch.name}
                     </span>
-                    <p className="text-sm leading-6 text-white/80">{branch.address}</p>
-                    {branch.phone ? (
+
+                    <p className="text-sm leading-6 text-white/80">
+                      {branch.address}
+                    </p>
+
+                    {branch.phone && (
                       <a
                         href={`tel:${branch.phone.tel}`}
-                        className="inline-flex text-sm font-medium text-[#f7dba0] transition hover:text-white"
+                        className="inline-flex text-sm font-medium text-[var(--gold)] hover:text-white"
                       >
                         {branch.phone.display}
                       </a>
-                    ) : null}
+                    )}
                   </div>
+
                   <div className="mt-6 flex flex-wrap gap-3 text-sm">
-                    <Link
-                      href={branch.visitUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center rounded-full border border-white/30 px-4 py-2 text-white transition hover:bg-white/20"
-                    >
-                      Visit Location
-                    </Link>
-                    <Link
-                      href={branch.reviewUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center rounded-full border border-white/30 px-4 py-2 text-white transition hover:bg-white/20"
-                    >
-                      Reviews
-                    </Link>
-                    <Link
-                      href={branch.detailUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center rounded-full border border-white/30 px-4 py-2 text-white transition hover:bg-white/20"
-                    >
-                      Explore Salon
-                    </Link>
+                    {[
+                      { label: "Visit Location", href: branch.visitUrl },
+                      { label: "Reviews", href: branch.reviewUrl },
+                      { label: "Explore Salon", href: branch.detailUrl },
+                    ].map((btn) => (
+                      <Link
+                        key={btn.label}
+                        href={btn.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="
+                          inline-flex items-center rounded-full
+                          border border-white/30
+                          px-4 py-2 text-white
+                          hover:bg-white/20
+                          transition
+                        "
+                      >
+                        {btn.label}
+                      </Link>
+                    ))}
                   </div>
                 </div>
               </div>

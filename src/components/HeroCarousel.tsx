@@ -83,7 +83,7 @@ export function HeroCarousel({ slides, autoplayDelay }: HeroCarouselProps) {
   } as unknown) as any;
 
   return (
-    <section id="home" className="px-0 pb-10 sm:pb-20">
+    <section id="home" className="px-0 pb-0">
       <div className="relative">
         <div
           className="group relative min-h-[96svh] sm:min-h-[calc(98vh)] w-full overflow-hidden bg-[#fdf9f3]"

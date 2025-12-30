@@ -1,52 +1,116 @@
 import Link from "next/link";
-import type { HomepageOpeningHour, HomepageQuickLink } from "@/data/homepageContent";
-import type { QuickLink as LegacyQuickLink } from "@/data/home";
+import Image from "next/image";
+import { Instagram, Facebook, Twitter } from "lucide-react";
 
 type FooterProps = {
-  quickLinks: Array<HomepageQuickLink | LegacyQuickLink>;
-  openingHours?: HomepageOpeningHour[];
+  quickLinks: Array<{ label: string; href?: string; url?: string }>;
 };
 
-export function Footer({ quickLinks, openingHours = [] }: FooterProps) {
-  const currentYear = new Date().getFullYear();
+export function Footer({ quickLinks }: FooterProps) {
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#efe3d1] bg-[#fdf7ec] px-6 py-14 sm:px-12 lg:px-24">
-      <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-        <div className="space-y-4 md:max-w-sm">
-          <div className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c19a4a]">K Privé Salon</div>
-          <p className="text-sm text-[#6f655c]">
-            Copyright © {currentYear} K Privé Salon. Curating premium, minimal, and transformative beauty experiences across
-            Mumbai.
-          </p>
+    <footer className="relative bg-[var(--bg)] px-6 py-20 sm:px-12 lg:px-24">
+      <div className="mx-auto max-w-4xl text-center">
+        {/* Logo */}
+        <div className="mb-6 flex justify-center">
+          <Image
+            src="/logo/logo-black.jpg"
+            alt="K Privé Salon"
+            width={160}
+            height={48}
+            className="h-9 w-auto dark:hidden"
+          />
+          <Image
+            src="/logo/logo-white.jpg"
+            alt="K Privé Salon"
+            width={160}
+            height={48}
+            className="hidden h-9 w-auto dark:block"
+          />
         </div>
-        <div className="grid w-full gap-8 sm:grid-cols-2 md:max-w-2xl">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#b59c7a]">Quick Links</p>
-            <ul className="mt-4 space-y-3 text-sm text-[#5f574f]">
-              {quickLinks.map((link) => {
-                const href = "url" in link ? link.url : link.href;
-                return (
-                  <li key={link.label}>
-                    <Link href={href} target="_blank" rel="noreferrer" className="transition hover:text-[#c19a4a]">
-                      {link.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#b59c7a]">Hours</p>
-            <ul className="mt-4 space-y-3 text-sm text-[#5f574f]">
-              {openingHours.map((entry) => (
-                <li key={entry.location}>
-                  {entry.location} · {entry.hours}
-                </li>
-              ))}
-            </ul>
-          </div>
+
+        {/* Eyebrow */}
+        <p className="text-xs uppercase tracking-[0.35em] text-[var(--gold)]">
+          Newsletter Signup
+        </p>
+
+        {/* Heading */}
+        <h2 className="mt-4 font-display text-3xl sm:text-4xl">
+          Want To Get Updates On Hair
+          <br />
+          & Wellness News?
+        </h2>
+
+        {/* Email input */}
+        <form className="mx-auto mt-10 flex max-w-md items-center gap-3 border-b border-[var(--border)] pb-3">
+          <input
+            type="email"
+            placeholder="Your email"
+            className="w-full bg-transparent text-sm text-[var(--ink)]
+              placeholder:text-[var(--ink-soft)]
+              focus:outline-none"
+          />
+          <button
+            type="submit"
+            className="text-xs font-semibold uppercase tracking-[0.2em]
+              text-[var(--gold)] hover:opacity-80"
+          >
+            Subscribe
+          </button>
+        </form>
+
+        {/* Navigation links */}
+        <nav className="mt-14 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-[var(--ink-soft)]">
+          {quickLinks.map((link) => {
+            const href = link.href || link.url || "#";
+            return (
+              <Link
+                key={link.label}
+                href={href}
+                className="transition hover:text-[var(--gold)]"
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Social icons */}
+        <div className="mt-8 flex justify-center gap-5">
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            className="flex h-10 w-10 items-center justify-center rounded-full
+              border border-[var(--border)]
+              transition hover:border-[var(--gold)] hover:text-[var(--gold)]"
+          >
+            <Instagram size={18} />
+          </a>
+          <a
+            href="https://facebook.com"
+            target="_blank"
+            className="flex h-10 w-10 items-center justify-center rounded-full
+              border border-[var(--border)]
+              transition hover:border-[var(--gold)] hover:text-[var(--gold)]"
+          >
+            <Facebook size={18} />
+          </a>
+          <a
+            href="https://twitter.com"
+            target="_blank"
+            className="flex h-10 w-10 items-center justify-center rounded-full
+              border border-[var(--border)]
+              transition hover:border-[var(--gold)] hover:text-[var(--gold)]"
+          >
+            <Twitter size={18} />
+          </a>
         </div>
+
+        {/* Copyright */}
+        <p className="mt-10 text-xs text-[var(--ink-soft)]">
+          © {year} <span className="text-[var(--gold)]">K Privé Salon</span>. All rights reserved.
+        </p>
       </div>
     </footer>
   );

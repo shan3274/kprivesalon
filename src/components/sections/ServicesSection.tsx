@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { HomepageServiceItem } from "@/data/homepageContent";
 import type { ServiceItem as LegacyServiceItem } from "@/data/home";
@@ -23,60 +22,100 @@ function getServiceImage(service: ServiceVariant): string {
 
 export function ServicesSection({ services }: ServicesSectionProps) {
   return (
-    <section id="services" className="scroll-mt-32 px-6 pb-24 sm:px-12 sm:scroll-mt-36 lg:px-24 lg:scroll-mt-40">
-      <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+    <section
+      id="services"
+      className="
+        scroll-mt-32 px-6 pb-24
+        sm:px-12 sm:scroll-mt-36
+        lg:px-24 lg:scroll-mt-40
+        bg-[var(--bg)] transition-colors
+      "
+    >
+      {/* Header */}
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">Our Services</p>
-          <h2 className="font-display mt-4 max-w-2xl text-4xl text-[#1f1a17] sm:text-5xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">
+            Our Services
+          </p>
+
+          <h2 className="mt-4 max-w-2xl font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--ink)]">
             Tailored artistry for every moment—daily rituals to once-in-a-lifetime celebrations.
           </h2>
         </div>
+
         <Link
           href="/services"
-          className="inline-flex items-center justify-center rounded-full border border-[#e6dccb] bg-white px-6 py-3 text-sm font-medium text-[#5f574f] transition hover:border-[#c19a4a] hover:text-[#c19a4a]"
+          className="
+            inline-flex items-center justify-center
+            rounded-full border border-[var(--border)]
+            px-6 py-3 text-sm font-semibold
+            text-[var(--ink-soft)]
+            hover:border-[var(--gold)]
+            hover:text-[var(--gold)]
+            transition-colors
+          "
         >
           View Full Service Menu
         </Link>
       </div>
-      <p className="mt-6 max-w-3xl text-sm leading-6 text-[#6f655c]">
-        Each pillar blends couture technique with concierge finishing so you can arrive, unwind, and leave transformed. Explore
-        the studio specialities crafted by our international directors across South Mumbai.
+
+      <p className="mt-6 max-w-3xl text-sm leading-6 text-[var(--ink-soft)]">
+        Each pillar blends couture technique with concierge finishing so you can arrive,
+        unwind, and leave transformed. Explore the studio specialities crafted by our
+        international directors across South Mumbai.
       </p>
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Cards */}
+      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => {
           const serviceLink = getServiceLink(service);
-          const serviceImage = getServiceImage(service);
-          return (
-          <div
-            key={service.title}
-            className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-black shadow-[0_20px_46px_rgba(31,26,23,0.18)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_58px_rgba(31,26,23,0.22)]"
-          >
-            <Image
-              src={serviceImage}
-              alt={service.title}
-              fill
-              className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/55 to-black/80 transition duration-500 group-hover:via-black/45 group-hover:to-black/75" />
 
-            <div className="relative z-10 flex h-full flex-col justify-between p-8 text-white">
-              <div className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.32em] text-white/70">Signature Expertise</p>
-                <h3 className="font-display text-2xl leading-snug text-white">{service.title}</h3>
+          return (
+            <div
+              key={service.title}
+              className="
+                group relative flex h-full flex-col justify-between
+                overflow-hidden rounded-3xl
+                bg-gradient-to-br from-[var(--surface)] via-[var(--surface)] to-[var(--gold)]/10
+                ring-1 ring-[var(--border)]
+                shadow-lg
+                transition-all duration-300
+                hover:-translate-y-1 hover:shadow-xl hover:ring-[var(--gold)]/50
+                min-h-[320px]
+              "
+            >
+              {/* Content */}
+              <div className="relative z-10 flex h-full flex-col justify-between p-8">
+                <div className="space-y-4">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--gold)]/10 text-2xl">
+                    ✨
+                  </div>
+                  
+                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">
+                    Signature Expertise
+                  </p>
+
+                  <h3 className="font-display text-2xl leading-snug text-[var(--ink)]">
+                    {service.title}
+                  </h3>
+                </div>
+
+                <Link
+                  href={serviceLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="
+                    mt-8 inline-flex items-center text-sm font-semibold
+                    text-[var(--gold)]
+                    transition-colors
+                    group-hover:text-[var(--gold-hover)]
+                  "
+                >
+                  Explore {service.title}
+                  <span className="ml-2 text-base">→</span>
+                </Link>
               </div>
-              <Link
-                href={serviceLink}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-8 inline-flex items-center text-sm font-medium text-[#f7dba0] transition group-hover:text-[#ffe6b6]"
-              >
-                Explore {service.title}
-                <span className="ml-2 text-base">→</span>
-              </Link>
             </div>
-          </div>
           );
         })}
       </div>

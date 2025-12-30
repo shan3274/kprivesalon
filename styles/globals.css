@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- COLORS ---------- */
+:root {
+  --bg: #FFFFFF;
+  --surface: #F9F7F3;
+  --ink: #111111;
+  --ink-muted: #5F5F5F;
+  --border: #E5E3DF;
+
+  --gold: #C9A24D;
+  --gold-soft: #E6C97A;
+  --gold-muted: #9C7C2F;
+  /* NEW */
+  --bg-dark: #0f0d0c;
+  --surface-light: #ffffff;
+  --surface-soft: #fdf8ef;
+  --surface-dark: #121212;
+
+  --text-main: #1f1a17;
+  --text-muted: #6f655c;
+
+  --gold: #c19a4a;
+}
+
+html.dark {
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --ink: #F5F5F5;
+  --ink-muted: #A1A1A1;
+  --border: #262626;
+
+  --gold: #E6C97A;
+  --gold-soft: #C9A24D;
+  --gold-muted: #9C7C2F;
+   --surface-light: #1a1a1a;
+  --surface-soft: #1f1f1f;
+  --surface-dark: #0e0e0e;
+
+  --text-main: #ffffff;
+  --text-muted: #a3a3a3;
+}
+
+.dark {
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --ink: #F5F5F5;
+  --ink-muted: #A1A1A1;
+  --border: #262626;
+
+  --gold: #E6C97A;
+  --gold-soft: #C9A24D;
+  --gold-muted: #9C7C2F;
+   --surface-light: #1a1a1a;
+  --surface-soft: #1f1f1f;
+  --surface-dark: #0e0e0e;
+
+  --text-main: #ffffff;
+  --text-muted: #a3a3a3;
+}

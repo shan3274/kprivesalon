@@ -40,14 +40,14 @@ export type HeroSlide = HeroContentSlide | HeroVideoSlide | HeroImageSlide;
 export const HERO_AUTOPLAY_DELAY = 8000;
 
 export const navLinks: NavLink[] = [
+   { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services Offered", href: "/services" },
   { label: "Products", href: "/products" },
-  { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
   { label: "Offers", href: "/offers" },
-  { label: "Gallery", href: "/gallery" },
   { label: "Rate Card", href: "/rate-card" },
-  { label: "Our Branches", href: "/our-branches" },
-  { label: "Blog", href: "/blog" },
+  { label: "Branches", href: "/our-branches" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "/contact" },
 ];
 

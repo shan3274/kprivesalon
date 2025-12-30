@@ -19,30 +19,31 @@ export function AboutSection({ about }: AboutSectionProps) {
   return (
     <section
       id="about"
-      className="relative bg-white py-16 lg:py-20"
+      className="relative bg-[var(--bg)] py-16 lg:py-24 transition-colors"
     >
       <div className="mx-auto max-w-6xl px-6">
+
         {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
+          className="mx-auto mb-14 max-w-3xl text-center"
         >
-          <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">
+          <span className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">
             {about.eyebrow}
           </span>
-          
-          <h2 className="mt-3 text-3xl font-bold text-[#1f1a17] lg:text-4xl">
+
+          <h2 className="mt-4 text-3xl font-bold text-[var(--ink)] lg:text-4xl">
             {about.heading}
           </h2>
-          
-          <div className="mx-auto mt-6 max-w-2xl space-y-3">
+
+          <div className="mx-auto mt-6 space-y-3">
             {about.copy.map((paragraph, index) => (
-              <p 
-                key={`${index}-${paragraph.slice(0, 12)}`}
-                className="text-sm leading-relaxed text-[#5f574f]"
+              <p
+                key={index}
+                className="text-sm leading-relaxed text-[var(--ink-soft)]"
               >
                 {paragraph}
               </p>
@@ -51,33 +52,42 @@ export function AboutSection({ about }: AboutSectionProps) {
         </motion.div>
 
         {/* Stats */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-12 grid grid-cols-3 gap-4"
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="mb-16 grid grid-cols-1 gap-4 sm:grid-cols-3"
         >
           {statHighlights.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl border border-[#e8d9c0] bg-[#fdfbf7] p-5 text-center"
+              className="
+                rounded-2xl bg-[var(--surface)]
+                border border-[var(--border)]
+                p-6 text-center
+              "
             >
-              <p className="text-2xl font-bold text-[#c19a4a]">{stat.value}</p>
-              <p className="mt-1 text-xs text-[#5f574f]">{stat.label}</p>
+              <p className="text-2xl font-bold text-[var(--gold)]">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-xs text-[var(--ink-soft)]">
+                {stat.label}
+              </p>
             </div>
           ))}
         </motion.div>
 
         {/* Content Grid */}
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+
           {/* Video */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative aspect-[4/5] overflow-hidden rounded-2xl"
+            className="relative aspect-[4/5] overflow-hidden rounded-3xl"
           >
             <video
               className="h-full w-full object-cover"
@@ -89,55 +99,69 @@ export function AboutSection({ about }: AboutSectionProps) {
               autoPlay
               preload="metadata"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
+
             <div className="absolute bottom-6 left-6 right-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-white/80">Signature Rituals</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
+                Signature Rituals
+              </p>
               <p className="mt-2 text-sm text-white">
                 Keratin glossing and contour colour directed by our creative team.
               </p>
             </div>
           </motion.div>
 
-          {/* Info */}
+          {/* Info Column */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="space-y-6"
+            className="space-y-8"
           >
-            {/* Image Card */}
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
-              <Image
+            {/* Video Card */}
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
+              <video
+                className="h-full w-full object-cover"
                 src={about.video.overlay}
-                alt="Salon lounge"
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                muted
+                loop
+                playsInline
+                autoPlay
+                preload="metadata"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/55 to-transparent" />
               <div className="absolute bottom-5 left-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/80">Lounge Experience</p>
-                <p className="mt-1 text-sm text-white">Private lounges with curated amenities</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
+                  Lounge Experience
+                </p>
+                <p className="mt-1 text-sm text-white">
+                  Private lounges with curated amenities
+                </p>
               </div>
             </div>
 
             {/* Services */}
-            <div className="rounded-2xl border border-[#e8d9c0] bg-[#fdfbf7] p-6">
-              <h3 className="text-lg font-bold text-[#1f1a17]">Concierge Services</h3>
-              <ul className="mt-4 space-y-3 text-sm text-[#5f574f]">
-                <li className="flex items-start gap-2">
-                  <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-[#c19a4a] flex-shrink-0" />
-                  <span>Destination bridal planning for multi-day celebrations</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-[#c19a4a] flex-shrink-0" />
-                  <span>On-call glam squads and at-home artistry services</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-[#c19a4a] flex-shrink-0" />
-                  <span>Clinical-grade skincare with sensorial rituals</span>
-                </li>
+            <div className="
+              rounded-3xl bg-[var(--surface)]
+              border border-[var(--border)]
+              p-6
+            ">
+              <h3 className="text-lg font-bold text-[var(--ink)]">
+                Concierge Services
+              </h3>
+
+              <ul className="mt-4 space-y-3 text-sm text-[var(--ink-soft)]">
+                {[
+                  "Destination bridal planning for multi-day celebrations",
+                  "On-call glam squads and at-home artistry services",
+                  "Clinical-grade skincare with sensorial rituals",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--gold)] flex-shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </motion.div>
@@ -145,24 +169,29 @@ export function AboutSection({ about }: AboutSectionProps) {
 
         {/* CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-10 text-center"
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mt-14 text-center"
         >
           <Link
             href={about.learnMoreUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border-2 border-[#c19a4a] bg-white px-6 py-2.5 text-sm font-semibold text-[#c19a4a] transition hover:bg-[#c19a4a] hover:text-white"
+            className="
+              inline-flex items-center gap-2
+              rounded-full border border-[var(--gold)]
+              px-7 py-3 text-sm font-semibold
+              text-[var(--gold)]
+              hover:bg-[var(--gold)] hover:text-white
+              transition-colors
+            "
           >
-            Learn More About Us
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
+            Learn More About Us →
           </Link>
         </motion.div>
+
       </div>
     </section>
   );

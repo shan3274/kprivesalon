@@ -42,17 +42,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getServiceBySlug(slug);
 
   if (!service) {
-    return {
-      title: "Service Not Found | K Privé Salon",
-    };
+    return { title: "Service Not Found | K Privé Salon" };
   }
 
   return {
     title: `${service.title} | K Privé Salon Services`,
     description: service.description,
-    alternates: {
-      canonical: `/services/${service.slug}`,
-    },
+    alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
       title: `${service.title} | K Privé Salon`,
       description: service.description,
@@ -66,101 +62,101 @@ export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
 
-  if (!service) {
-    notFound();
-  }
+  if (!service) notFound();
 
   const relatedServices = services.filter((s) => s.slug !== slug).slice(0, 3);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-transparent text-[#1f1a17]">
-      <div className="pointer-events-none absolute inset-x-0 top-[-18rem] -z-10 h-[28rem] bg-gradient-to-b from-[#fdf7ec] via-[#f7efe1] to-transparent" />
-      <div className="pointer-events-none absolute right-[-12%] top-1/4 -z-10 h-72 w-72 rounded-full bg-[#c19a4a]/18 blur-3xl" />
-      <div className="pointer-events-none absolute left-[-18%] bottom-[-6rem] -z-10 h-96 w-96 rounded-full bg-[#f5e6cf] blur-3xl" />
+    <div className="relative min-h-screen overflow-hidden bg-[var(--surface-soft)] text-[var(--text-main)]">
+      {/* Decorative background */}
+      <div className="pointer-events-none absolute inset-x-0 top-[-18rem] -z-10 h-[28rem]
+        bg-gradient-to-b from-[var(--surface-soft)] via-[var(--surface-soft)] to-transparent" />
+      <div className="pointer-events-none absolute right-[-12%] top-1/4 -z-10 h-72 w-72
+        rounded-full bg-[var(--gold)]/20 blur-3xl" />
+      <div className="pointer-events-none absolute left-[-18%] bottom-[-6rem] -z-10 h-96 w-96
+        rounded-full bg-[var(--gold)]/10 blur-3xl" />
 
       <Header navLinks={navLinks} />
 
       <main className="pt-32 sm:pt-36 lg:pt-40">
         {/* Breadcrumb */}
         <nav className="px-6 pb-8 sm:px-12 lg:px-24">
-          <ol className="mx-auto flex max-w-6xl items-center gap-2 text-sm text-[#6f655c]">
+          <ol className="mx-auto flex max-w-6xl items-center gap-2 text-sm text-[var(--text-muted)]">
             <li>
-              <Link href="/" className="transition hover:text-[#c19a4a]">
-                Home
-              </Link>
+              <Link href="/" className="hover:text-[var(--gold)]">Home</Link>
             </li>
             <li>/</li>
             <li>
-              <Link href="/services" className="transition hover:text-[#c19a4a]">
-                Services
-              </Link>
+              <Link href="/services" className="hover:text-[var(--gold)]">Services</Link>
             </li>
             <li>/</li>
-            <li className="text-[#1f1a17]">{service.title}</li>
+            <li className="text-[var(--text-main)]">{service.title}</li>
           </ol>
         </nav>
 
-        {/* Service Hero */}
-        <section className="px-6 pb-16 sm:px-12 lg:px-24">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-start">
-            {/* Service Image */}
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#fdf8ef] shadow-[0_24px_60px_rgba(31,26,23,0.14)] ring-1 ring-[#f1e4cf]/80">
+        {/* HERO */}
+        <section className="px-6 pb-20 sm:px-12 lg:px-24">
+          <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-2">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl
+              bg-[var(--surface-light)]
+              ring-1 ring-black/5 dark:ring-white/10
+              shadow-2xl">
               <Image
                 src={service.image}
                 alt={service.title}
                 fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 50vw, 100vw"
                 priority
+                className="object-cover"
               />
             </div>
 
-            {/* Service Info */}
             <div className="space-y-6">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">
-                  K Privé Services
-                </p>
-                <h1 className="font-display mt-3 text-3xl text-[#1f1a17] sm:text-4xl lg:text-5xl">
-                  {service.title}
-                </h1>
-              </div>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--gold)]">
+                K Privé Services
+              </p>
 
-              <div className="flex items-center gap-2">
-                <svg className="h-5 w-5 text-[#c19a4a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl">
+                {service.title}
+              </h1>
+
+              <div className="flex items-center gap-2 text-[var(--text-muted)]">
+                <svg className="h-5 w-5 text-[var(--gold)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <span className="text-base font-medium text-[#5f574f]">{service.duration}</span>
+                {service.duration}
               </div>
 
-              <p className="text-base leading-7 text-[#5f574f]">{service.longDescription}</p>
+              <p className="leading-7 text-[var(--text-muted)]">
+                {service.longDescription}
+              </p>
 
-              {/* Highlights */}
               <div className="flex flex-wrap gap-2">
                 {service.highlights.map((hl) => (
-                  <span
-                    key={hl}
-                    className="rounded-full bg-[#fdf8ef] px-4 py-1.5 text-sm font-medium text-[#6f655c] ring-1 ring-[#efe3d1]"
-                  >
+                  <span key={hl}
+                    className="rounded-full px-4 py-1.5 text-sm
+                      bg-[var(--surface-light)]
+                      ring-1 ring-black/5 dark:ring-white/10
+                      text-[var(--text-muted)]">
                     {hl}
                   </span>
                 ))}
               </div>
 
-              {/* CTA Buttons */}
-              <div className="flex flex-wrap gap-4 pt-4">
+              <div className="flex gap-4 pt-4">
                 <Link
                   href="/book-a-visit"
-                  className="inline-flex items-center justify-center rounded-full bg-[#c19a4a] px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-[#d7b56a]"
-                >
+                  className="rounded-full bg-[var(--gold)] px-8 py-3.5
+                    text-sm font-semibold text-black hover:opacity-90">
                   Book This Service
                 </Link>
+
                 <Link
                   href="https://wa.me/919136126644"
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center rounded-full border border-[#c19a4a]/40 bg-white px-8 py-3.5 text-sm font-semibold text-[#c19a4a] transition hover:bg-[#f7e8cf]"
-                >
+                  className="rounded-full border border-[var(--gold)]/40
+                    px-8 py-3.5 text-sm font-semibold text-[var(--gold)]
+                    hover:bg-[var(--surface-light)]">
                   Ask Concierge
                 </Link>
               </div>
@@ -168,112 +164,91 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
         </section>
 
-        {/* Service Details Cards */}
-        <section className="px-6 pb-20 sm:px-12 lg:px-24">
-          <div className="mx-auto max-w-6xl">
-            <div className="grid gap-8 md:grid-cols-3">
-              {/* Features */}
-              <div className="rounded-3xl bg-white p-8 shadow-[0_16px_40px_rgba(31,26,23,0.1)] ring-1 ring-[#f1e4cf]/80">
-                <h3 className="font-display text-xl text-[#1f1a17]">What&apos;s Included</h3>
-                <ul className="mt-5 space-y-3">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm text-[#5f574f]">
-                      <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#c19a4a]" />
-                      {feature}
+        {/* DIVIDER */}
+        <div className="mx-auto my-24 h-px max-w-6xl
+          bg-gradient-to-r from-transparent via-[var(--gold)]/40 to-transparent" />
+
+        {/* DETAILS */}
+        <section className="px-6 pb-24 sm:px-12 lg:px-24">
+          <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
+            {[
+              { title: "What's Included", list: service.features, type: "dot" },
+              { title: "Benefits", list: service.benefits, type: "check" },
+              { title: "Our Process", list: service.process, type: "step" },
+            ].map((block) => (
+              <div key={block.title}
+                className="rounded-3xl bg-[var(--surface-light)] p-8
+                  ring-1 ring-black/5 dark:ring-white/10 shadow-xl">
+                <h3 className="font-display text-xl">{block.title}</h3>
+
+                <ul className="mt-5 space-y-3 text-sm text-[var(--text-muted)]">
+                  {block.list.map((item, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--gold)]" />
+                      {item}
                     </li>
                   ))}
                 </ul>
               </div>
-
-              {/* Benefits */}
-              <div className="rounded-3xl bg-white p-8 shadow-[0_16px_40px_rgba(31,26,23,0.1)] ring-1 ring-[#f1e4cf]/80">
-                <h3 className="font-display text-xl text-[#1f1a17]">Benefits</h3>
-                <ul className="mt-5 space-y-3">
-                  {service.benefits.map((benefit, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm text-[#5f574f]">
-                      <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#c19a4a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      {benefit}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Process */}
-              <div className="rounded-3xl bg-white p-8 shadow-[0_16px_40px_rgba(31,26,23,0.1)] ring-1 ring-[#f1e4cf]/80">
-                <h3 className="font-display text-xl text-[#1f1a17]">Our Process</h3>
-                <ol className="mt-5 space-y-3">
-                  {service.process.map((step, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm text-[#5f574f]">
-                      <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#fdf8ef] text-xs font-semibold text-[#c19a4a] ring-1 ring-[#efe3d1]">
-                        {idx + 1}
-                      </span>
-                      {step}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
-        {/* Related Services */}
-        <section className="px-6 pb-24 sm:px-12 lg:px-24">
+        {/* RELATED */}
+        <section className="px-6 pb-32 sm:px-12 lg:px-24">
           <div className="mx-auto max-w-6xl">
-            <div className="flex items-end justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c19a4a]">
-                  Explore More
-                </p>
-                <h2 className="font-display mt-3 text-2xl text-[#1f1a17] sm:text-3xl">
-                  Other Services You May Like
-                </h2>
-              </div>
-              <Link
-                href="/services"
-                className="hidden text-sm font-semibold text-[#c19a4a] transition hover:text-[#8c6a2f] sm:inline-flex"
-              >
-                View All Services →
-              </Link>
-            </div>
+            <h2 className="font-display text-2xl sm:text-3xl">
+              Other Services You May Like
+            </h2>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedServices.map((relService) => (
-                <Link
-                  key={relService.slug}
-                  href={`/services/${relService.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_16px_40px_rgba(31,26,23,0.1)] ring-1 ring-[#f1e4cf]/80 transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_55px_rgba(31,26,23,0.14)]"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[#fdf8ef]">
-                    <Image
-                      src={relService.image}
-                      alt={relService.title}
-                      fill
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                      sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
-                    />
+              {relatedServices.map((rel) => (
+                <Link key={rel.slug} href={`/services/${rel.slug}`}
+                  className="group rounded-3xl overflow-hidden
+                    bg-[var(--surface-light)]
+                    ring-1 ring-black/5 dark:ring-white/10
+                    hover:-translate-y-1 transition shadow-xl">
+                  <div className="relative aspect-[4/3]">
+                    <Image src={rel.image} alt={rel.title} fill className="object-cover" />
                   </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="font-semibold text-[#1f1a17]">{relService.title}</h3>
-                    <p className="mt-1 text-xs text-[#6f655c] line-clamp-2">{relService.description}</p>
-                    <div className="mt-3 flex items-center gap-1 text-xs font-semibold text-[#c19a4a]">
-                      View Details
-                      <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
+
+                  <div className="p-5">
+                    <h3 className="font-semibold">{rel.title}</h3>
+                    <p className="mt-1 text-xs text-[var(--text-muted)] line-clamp-2">
+                      {rel.description}
+                    </p>
+                    <span className="mt-3 inline-block text-xs font-semibold text-[var(--gold)]">
+                      View Details →
+                    </span>
                   </div>
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
 
-            <div className="mt-8 text-center sm:hidden">
-              <Link
-                href="/services"
-                className="text-sm font-semibold text-[#c19a4a] transition hover:text-[#8c6a2f]"
-              >
-                View All Services →
+        {/* FINAL CTA */}
+        <section className="relative py-28 bg-[var(--surface-dark)]">
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black" />
+          <div className="relative mx-auto max-w-4xl text-center text-white px-6">
+            <p className="text-xs uppercase tracking-[0.32em] text-[var(--gold)]">
+              Book Now
+            </p>
+            <h2 className="mt-4 font-display text-3xl sm:text-4xl">
+              Experience {service.title} the K Privé way
+            </h2>
+            <p className="mt-4 text-sm text-white/70">
+              Curated rituals, premium products, and expert artistry — tailored just for you.
+            </p>
+
+            <div className="mt-10 flex justify-center gap-4">
+              <Link href="/book-a-visit"
+                className="rounded-full bg-[var(--gold)] px-8 py-3 text-sm font-semibold text-black">
+                Book Appointment
+              </Link>
+              <Link href="/services"
+                className="rounded-full border border-white/30 px-8 py-3 text-sm font-semibold text-white hover:bg-white/10">
+                View All Services
               </Link>
             </div>
           </div>
