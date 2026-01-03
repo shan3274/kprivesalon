@@ -10,6 +10,7 @@ import { HighlightsSection } from "@/components/sections/HighlightsSection";
 import { ProductListSection } from "@/components/sections/ProductListSection";
 import { OffersSection } from "@/components/sections/OffersSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
+
 import {
   HERO_AUTOPLAY_DELAY,
   heroSlides,
