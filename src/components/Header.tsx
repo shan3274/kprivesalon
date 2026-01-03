@@ -120,11 +120,21 @@ export function Header({ navLinks }: HeaderProps) {
 
       {/* ================= HEADER ================= */}
       <header className="fixed inset-x-0 top-0 lg:top-[41px] z-40 bg-[var(--bg)] border-b border-[var(--border)] dark:border-[var(--gold-muted)]">
-        <div className="mx-auto max-w-7xl px-6 py-5 flex items-center justify-between">
-          {/* Logo */}
+        <div className="mx-auto max-w-7xl px-6 py-5 flex items-center justify-between relative">
+          {/* Left - Theme Toggle (Mobile only) */}
+          <div className="lg:hidden flex items-center z-10">
+            {mounted && (
+              <ThemeToggle 
+                isDark={theme === "dark"}
+                onToggle={toggleTheme}
+              />
+            )}
+          </div>
+
+          {/* Center - Logo */}
           <div
             onClick={() => router.push("/")}
-            className="cursor-pointer"
+            className="cursor-pointer absolute left-1/2 -translate-x-1/2 lg:static lg:left-auto lg:translate-x-0 z-0"
             role="button"
             tabIndex={0}
           >
@@ -134,7 +144,7 @@ export function Header({ navLinks }: HeaderProps) {
               width={160}
               height={48}
               priority
-              className="h-9 w-auto"
+              className="h-10 lg:h-9 w-auto"
             />
           </div>
 
@@ -144,14 +154,16 @@ export function Header({ navLinks }: HeaderProps) {
           </div>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-5">
-            {/* Theme Toggle */}
-            {mounted && (
-              <ThemeToggle 
-                isDark={theme === "dark"}
-                onToggle={toggleTheme}
-              />
-            )}
+          <div className="flex items-center gap-5 z-10">
+            {/* Desktop Theme Toggle */}
+            <div className="hidden lg:block">
+              {mounted && (
+                <ThemeToggle 
+                  isDark={theme === "dark"}
+                  onToggle={toggleTheme}
+                />
+              )}
+            </div>
 
             {/* Desktop Book Now */}
             <button
@@ -161,10 +173,10 @@ export function Header({ navLinks }: HeaderProps) {
               BOOK&nbsp;NOW
             </button>
 
-            {/* Mobile Menu */}
+            {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden text-xl text-ink"
+              className="lg:hidden text-xl text-[var(--ink)] w-8 h-8 flex items-center justify-center"
               aria-label="Open menu"
             >
               ☰
