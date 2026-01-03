@@ -44,6 +44,7 @@ export type ContactCard = {
 };
 
 const contactCards: ContactCard[] = [
+  { label: "Kprive Mumbai", value: "91361 26644", href: "tel:+919136126644", rawTel: "+919136126644" },
   ...footer.phoneNumbers.map((entry) => ({
     label: entry.label,
     value: entry.display,

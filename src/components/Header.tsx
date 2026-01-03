@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useTheme } from "../../hooks/useTheme";
 import { BookingRequestForm } from "@/components/BookingRequestForm";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import NavBar, { type IMenu } from "@/components/ui/navbar";
 import type { NavLink } from "@/data/home";
 import { branches, contactChannels } from "@/data/home";
 import { motion, AnimatePresence } from "framer-motion";
@@ -55,6 +57,32 @@ export function Header({ navLinks }: HeaderProps) {
     []
   );
 
+  // Transform nav links to IMenu format with branches dropdown
+  const menuList: IMenu[] = useMemo(() => {
+    return effectiveNavLinks.map((link, index) => {
+      // Check if this is the branches link
+      if (link.label.toLowerCase().includes('branch')) {
+        return {
+          id: index + 1,
+          title: link.label,
+          url: link.href,
+          dropdown: true,
+          items: branches.map((branch, branchIndex) => ({
+            id: branchIndex + 1,
+            title: branch.name,
+            url: `/our-branches/${branch.name.toLowerCase().replace(/\s+/g, '-')}`,
+          })),
+        };
+      }
+      // Regular nav items
+      return {
+        id: index + 1,
+        title: link.label,
+        url: link.href,
+      };
+    });
+  }, [effectiveNavLinks]);
+
   const conciergePhone =
     contactChannels.find((c) => c.label === "Concierge")?.value ??
     "+91 91361 26644";
@@ -69,8 +97,29 @@ export function Header({ navLinks }: HeaderProps) {
 
   return (
     <>
+      {/* ================= TOP BAR WITH BRANCHES (Desktop Only) ================= */}
+      <div className="hidden lg:block fixed inset-x-0 top-0 z-50 bg-[var(--bg)]/95 border-b border-[var(--border)] backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-6 py-2">
+          <div className="flex items-center justify-center gap-6 text-[10px] tracking-wide">
+            {branches.map((branch) => (
+              <a
+                key={branch.name}
+                href={`https://wa.me/${branch.phone.replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--ink)] hover:text-[var(--gold)] transition-colors flex items-center gap-1.5 whitespace-nowrap"
+              >
+                <span className="font-semibold">{branch.name}</span>
+                <span className="opacity-40">•</span>
+                <span className="opacity-70">{branch.phone}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* ================= HEADER ================= */}
-      <header className="fixed inset-x-0 top-0 z-40 bg-[var(--bg)] border-b border-[var(--border)] dark:border-[var(--gold-muted)]">
+      <header className="fixed inset-x-0 top-0 lg:top-[41px] z-40 bg-[var(--bg)] border-b border-[var(--border)] dark:border-[var(--gold-muted)]">
         <div className="mx-auto max-w-7xl px-6 py-5 flex items-center justify-between">
           {/* Logo */}
           <div
@@ -90,27 +139,19 @@ export function Header({ navLinks }: HeaderProps) {
           </div>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex flex-1 justify-center">
-            <ul className="flex gap-7 text-[10px] tracking-[0.22em] whitespace-nowrap">
-              {effectiveNavLinks.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="nav-link">
-                    {item.label.replace(/ /g, "\u00A0").toUpperCase()}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="hidden lg:flex flex-1 justify-center">
+            <NavBar list={menuList} />
+          </div>
 
           {/* Right Actions */}
           <div className="flex items-center gap-5">
-            {/* Theme */}
-            <button
-              onClick={toggleTheme}
-              className="text-lg text-ink hover:opacity-70 transition"
-            >
-              {theme === "dark" ? "☀️" : "🌙"}
-            </button>
+            {/* Theme Toggle */}
+            {mounted && (
+              <ThemeToggle 
+                isDark={theme === "dark"}
+                onToggle={toggleTheme}
+              />
+            )}
 
             {/* Desktop Book Now */}
             <button
@@ -136,7 +177,7 @@ export function Header({ navLinks }: HeaderProps) {
       <AnimatePresence>
   {mobileMenuOpen && (
     <motion.div
-      className="fixed inset-0 z-50 bg-black/40"
+      className="fixed inset-0 z-[60] bg-black/40"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -169,6 +210,26 @@ export function Header({ navLinks }: HeaderProps) {
             </li>
           ))}
         </ul>
+
+        {/* Branches in Mobile Menu */}
+        <div className="mt-8 pt-6 border-t border-[var(--border)]">
+          <p className="text-xs text-[var(--ink-soft)] mb-4">OUR BRANCHES</p>
+          <div className="flex flex-col gap-3">
+            {branches.map((branch) => (
+              <a
+                key={branch.name}
+                href={`https://wa.me/${branch.phone.replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-[var(--ink)] hover:text-[var(--gold)] transition-colors"
+              >
+                <div className="text-xs font-semibold">{branch.name}</div>
+                <div className="text-[10px] opacity-70 mt-0.5">{branch.phone}</div>
+              </a>
+            ))}
+          </div>
+        </div>
       </motion.aside>
     </motion.div>
   )}
@@ -180,10 +241,10 @@ export function Header({ navLinks }: HeaderProps) {
         <div className="hidden lg:block">
           <button
             onClick={() => setBookingOpen(false)}
-            className="fixed inset-0 z-40 bg-black/30"
+            className="fixed inset-0 z-[45] bg-black/30"
           />
 
-          <aside className="fixed top-0 right-0 z-50 h-full w-[360px] bg-[var(--surface)] shadow-2xl">
+          <aside className="fixed top-0 right-0 z-[55] h-full w-[360px] bg-[var(--surface)] shadow-2xl">
             <div className="flex items-center justify-between px-6 py-6 border-b border-[var(--border)] dark:border-[var(--gold-muted)]">
               <span className="font-serif text-lg text-ink">
                 Book a Visit
